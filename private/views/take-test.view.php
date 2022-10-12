@@ -1,54 +1,81 @@
-<?php $this->view('includes/header')?>
-<?php $this->view('includes/nav')?>
-	
-	<div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
-		<?php $this->view('includes/crumbs',['crumbs'=>$crumbs])?>
+<?php $this->view('includes/header') ?>
+<!-- school name -->
+<title><?= Auth::getSchool_name() ?></title>
 
-		<?php if($row && !($row->disabled && Auth::access('student'))):?>
+<!-- Loader starts-->
+<!-- <div class="loader-wrapper">
+	<div class="theme-loader"></div>
+</div> -->
+<!-- Loader ends-->
+<!-- page-wrapper Start-->
+<div class="page-wrapper compact-sidebar" id="pageWrapper">
+	<!-- navbar -->
+	<?php $this->view('includes/nav') ?>
+	<!-- Page Body Start-->
+	<div class="page-body-wrapper sidebar-icon">
+		<!-- Page Sidebar Start-->
+		<?php $this->view('includes/sidenav') ?>
+		<!-- Page Sidebar Ends-->
+		<div class="page-body">
+			<div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
+				<?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-		<div class="row">
-	 	<center><h4><?=esc(ucwords($row->test))?></h4></center>
-	 	<center class="row">
-	 		<h5 class="col">Class: <?=$row->class->class?></h5>
-	 		<h5 class="col">Student: <?=$student_row->firstname?> <?=$student_row->lastname?></h5>
-	 	</center>
+				<?php if ($row && !($row->disabled && Auth::access('student'))) : ?>
 
-			<table class="table table-hover table-striped table-bordered">
-				<tr>
-					<th>Created by:</th><td><?=esc($row->user->firstname)?> <?=esc($row->user->lastname)?></td>
-					<th>Date Created:</th><td><?=get_date($row->date)?></td>
-				 
-				</tr>
+					<div class="row">
+						<center>
+							<h4><?= esc(ucwords($row->test)) ?></h4>
+						</center>
+						<center class="row">
+							<h5 class="col">Class: <?= $row->class->class ?></h5>
+							<h5 class="col">Student: <?= $student_row->firstname ?> <?= $student_row->lastname ?></h5>
+						</center>
 
-				<?php $active = $row->disabled ? "No":"Yes";?>
-				<tr>
-					<td><b>Class:</b> <?=$row->class->class?></td>
-					<td colspan="5"><b>Test Description:</b><br><?=esc($row->description)?></td></tr>
-			</table>
- 		</div>
- 		 
-		
-		 		<?php
+						<table class="table table-hover table-striped table-bordered">
+							<tr>
+								<th>Created by:</th>
+								<td><?= esc($row->user->firstname) ?> <?= esc($row->user->lastname) ?></td>
+								<th>Date Created:</th>
+								<td><?= get_date($row->date) ?></td>
 
-		 			switch ($page_tab) {
-		 				case 'view':
-		 					// code...
-		 					include(views_path('take-test-tab-view'));
-		 					break;
- 		 	 
-		 				
-		 				default:
-		 					// code...
-		 					break;
-		 			}
+							</tr>
+
+							<?php $active = $row->disabled ? "No" : "Yes"; ?>
+							<tr>
+								<td><b>Class:</b> <?= $row->class->class ?></td>
+								<td colspan="5"><b>Test Description:</b><br><?= esc($row->description) ?></td>
+							</tr>
+						</table>
+					</div>
 
 
-		 		?>
-		 
-		<?php else:?>
-			<center><h4>That test was not found!</h4></center>
-		<?php endif;?>
+					<?php
 
+					switch ($page_tab) {
+						case 'view':
+							// code...
+							include(views_path('take-test-tab-view'));
+							break;
+
+
+						default:
+							// code...
+							break;
+					}
+
+
+					?>
+
+				<?php else : ?>
+					<center>
+						<h4>That test was not found!</h4>
+					</center>
+				<?php endif; ?>
+
+			</div>
+		</div>
 	</div>
+</div>
 
-<?php $this->view('includes/footer')?>
+
+<?php $this->view('includes/footer') ?>
