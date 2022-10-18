@@ -16,7 +16,7 @@ class To_mark extends Controller
 
 		$task = new Tasks_model();
 
-		$branch_id = Auth::getbranch_id();
+		$branch_id = Auth::getBranch_id();
 
 		if(Auth::access('admin')){
 

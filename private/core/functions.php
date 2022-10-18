@@ -289,7 +289,7 @@ function get_mark_percentage($task_id,$user_id)
 function get_score_percentage($task_id,$user_id)
 {
 
-	$instruction = new Questions_model();
+	$instruction = new Instructions_model();
 	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();

@@ -87,7 +87,7 @@ class User extends Model
         }
 
         //check for gender
-        $ranks = ['student','reception','lecturer','admin','super_admin'];
+        $ranks = ['employee','reception','supervisor','admin','super_admin'];
         if(empty($DATA['rank']) || !in_array($DATA['rank'], $ranks))
         {
             $this->errors['rank'] = "Rank is not valid";

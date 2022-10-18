@@ -3,9 +3,9 @@
 <title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">

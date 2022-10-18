@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -20,7 +20,7 @@
             <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <h5>Marked Tests</h5>
+                <h5>Marked tasks</h5>
                 <nav class="navbar navbar-light bg-light">
                     <form class="form-inline">
                         <div class="input-group">

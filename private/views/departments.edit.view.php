@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -25,7 +25,7 @@
 
 
 						<form method="post">
-							<h3>Edit Class</h3>
+							<h3>Edit Department</h3>
 
 							<?php if (count($errors) > 0) : ?>
 								<div class="alert alert-warning alert-dismissible fade show p-1" role="alert">
@@ -39,10 +39,10 @@
 								</div>
 							<?php endif; ?>
 
-							<input autofocus class="form-control" value="<?= get_var('class', $row[0]->class) ?>" type="text" name="class" placeholder="Class Name"><br><br>
+							<input autofocus class="form-control" value="<?= get_var('department', $row[0]->department) ?>" type="text" name="department" placeholder="department Name"><br><br>
 							<input class="btn btn-primary float-end" type="submit" value="Save">
 
-							<a href="<?= ROOT ?>/classes">
+							<a href="<?= ROOT ?>/departments">
 								<input class="btn btn-danger" type="button" value="Cancel">
 							</a>
 						</form>
@@ -54,7 +54,7 @@
 						<h3>That class was not found!</h3>
 						<div class="clearfix"></div>
 						<br><br>
-						<a href="<?= ROOT ?>/classes">
+						<a href="<?= ROOT ?>/departments">
 							<input class="btn btn-danger" type="button" value="Cancel">
 						</a>
 					</div>

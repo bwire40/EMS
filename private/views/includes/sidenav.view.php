@@ -11,7 +11,7 @@
         <a href="user-profile">
             <h6 class="mt-3 f-14 f-w-600"><?= Auth::getFirstname() ?></h6>
         </a>
-        <p class="mb-0 font-roboto"><?= Auth::getSchool_name() ?></p>
+        <p class="mb-0 font-roboto"><?= Auth::getBranch_name() ?></p>
     </div>
     <nav>
         <div class="main-navbar">
@@ -32,7 +32,7 @@
                             <li><a class="nav-link <?= ($this->controller_name() == 'Home') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>">DASHBOARD</a></li>
                             <?php if (Auth::access('super_admin')) : ?>
                                 <li class="nav-item">
-                                    <a class="nav-link <?= ($this->controller_name() == 'Schools') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/schools">SCHOOLS</a>
+                                    <a class="nav-link <?= ($this->controller_name() == 'Branches') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/branches">Branches</a>
                                 </li>
                             <?php endif; ?>
 
@@ -44,19 +44,19 @@
 
                             <?php if (Auth::access('reception')) : ?>
                                 <li class="nav-item">
-                                    <a class="nav-link <?= ($this->controller_name() == 'Students') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/students">STUDENTS</a>
+                                    <a class="nav-link <?= ($this->controller_name() == 'Employees') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/employees">Employees</a>
                                 </li>
                             <?php endif; ?>
 
                             <li class="nav-item">
-                                <a class="nav-link <?= ($this->controller_name() == 'Classes') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/classes">CLASSES</a>
+                                <a class="nav-link <?= ($this->controller_name() == 'Departments') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/departments">Departments</a>
                             </li>
 
                             <li class="nav-item" style="position: relative;">
-                                <a class="nav-link <?= ($this->controller_name() == 'Tests') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/tests">TESTS
+                                <a class="nav-link <?= ($this->controller_name() == 'Tasks') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/tasks">Tasks
 
                                     <?php
-                                    $unsubmitted_count = get_unsubmitted_tests();
+                                    $unsubmitted_count = get_unsubmitted_tasks();
                                     ?>
                                     <?php if ($unsubmitted_count) : ?>
                                         <span class="badge bg-danger text-white" style="position: absolute;top:0px;right:0px"><?= $unsubmitted_count ?></span>
@@ -64,11 +64,11 @@
                                 </a>
                             </li>
 
-                            <?php if (Auth::access('lecturer')) : ?>
+                            <?php if (Auth::access('supervisor')) : ?>
                                 <li class="nav-item" style="position: relative;">
                                     <a class="nav-link <?= ($this->controller_name() == 'To_mark') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/to_mark">TO MARK
                                         <?php
-                                        $to_mark_count = (new Tests_model())->get_to_mark_count();
+                                        $to_mark_count = (new Tasks_model())->get_to_mark_count();
                                         ?>
                                         <?php if ($to_mark_count) : ?>
                                             <span class="badge bg-danger text-white" style="position: absolute;top:0px;right:0px"><?= $to_mark_count ?></span>

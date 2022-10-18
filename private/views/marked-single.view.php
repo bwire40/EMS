@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -20,23 +20,23 @@
             <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <?php if ($row && $answered_test_row && $answered_test_row->submitted) : ?>
+                <?php if ($row && $taken_task_row && $taken_task_row->submitted) : ?>
 
                     <div class="row">
                         <center>
-                            <h4><?= esc(ucwords($row->test)) ?></h4>
+                            <h4><?= esc(ucwords($row->task)) ?></h4>
                         </center>
                         <center class="row">
 
                             <h5 class="col">Class:
-                                <a href="<?= ROOT ?>/single_class/<?= $row->class->class_id ?>?tab=students">
+                                <a href="<?= ROOT ?>/single_class/<?= $row->class->class_id ?>?tab=employees">
                                     <?= $row->class->class ?>
                                 </a>
                             </h5>
 
-                            <h5 class="col">Student:
-                                <a href="<?= ROOT ?>/profile/<?= $student_row->user_id ?>?tab=tests">
-                                    <?= $student_row->firstname ?> <?= $student_row->lastname ?>
+                            <h5 class="col">employee:
+                                <a href="<?= ROOT ?>/profile/<?= $employee_row->user_id ?>?tab=tasks">
+                                    <?= $employee_row->firstname ?> <?= $employee_row->lastname ?>
                                 </a>
                             </h5>
                         </center>
@@ -45,7 +45,7 @@
                             <tr>
                                 <th>Created by:</th>
                                 <td>
-                                    <a href="<?= ROOT ?>/profile/<?= $row->user->user_id ?>?tab=tests">
+                                    <a href="<?= ROOT ?>/profile/<?= $row->user->user_id ?>?tab=tasks">
                                         <?= esc($row->user->firstname) ?> <?= esc($row->user->lastname) ?>
                                     </a>
                                 </td>
@@ -57,10 +57,10 @@
                             <?php $active = $row->disabled ? "No" : "Yes"; ?>
                             <tr>
                                 <td><b>Class:</b> <?= $row->class->class ?></td>
-                                <td colspan="5"><b>Test Description:</b><br><?= esc($row->description) ?></td>
+                                <td colspan="5"><b>task Description:</b><br><?= esc($row->description) ?></td>
                             </tr>
                         </table>
-                        <a href="<?= ROOT ?>/make_pdf/<?= $row->test_id ?>/<?= $student_row->user_id ?>?type=test">
+                        <a href="<?= ROOT ?>/make_pdf/<?= $row->task_id ?>/<?= $employee_row->user_id ?>?type=task">
                             <button class="btn btn-primary float-end">Save as PDF</button>
                         </a>
                     </div>
@@ -85,7 +85,7 @@
 
                 <?php else : ?>
                     <center>
-                        <h4>That test was not found!</h4>
+                        <h4>That task was not found!</h4>
                     </center>
                 <?php endif; ?>
 

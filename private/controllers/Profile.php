@@ -87,21 +87,21 @@ class Profile extends Controller
 				$marked = array();
 				$tasks = new tasks_model();
 
-				$query = "select * from answered_tasks where user_id = :user_id && submitted = 1 && marked = 1";
-				$answered_tasks = $tasks->query($query,['user_id'=>$id]);
+				$query = "select * from taken_tasks where user_id = :user_id && submitted = 1 && marked = 1";
+				$taken_tasks = $tasks->query($query,['user_id'=>$id]);
 
-				if(is_array($answered_tasks)){
+				if(is_array($taken_tasks)){
 					
-					foreach ($answered_tasks as $key => $value) {
+					foreach ($taken_tasks as $key => $value) {
 					
-						$test_details = $tasks->first('test_id',$answered_tasks[$key]->test_id);
-						$answered_tasks[$key]->test_details = $test_details;
+						$test_details = $tasks->first('test_id',$taken_tasks[$key]->test_id);
+						$taken_tasks[$key]->test_details = $test_details;
 
 					}
 
 				} 					
 			 
-				$data['tasks_row'] = $answered_tasks;
+				$data['tasks_row'] = $taken_tasks;
 			}
 		}
 

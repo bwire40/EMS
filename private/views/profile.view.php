@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branches name -->
+<title><?= Auth::getBranches_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -78,13 +78,13 @@
 							<li class="nav-item">
 								<a class="nav-link <?= $page_tab == 'info' ? 'active' : ''; ?>" href="<?= ROOT ?>/profile/<?= $row->user_id ?>">Basic Info</a>
 							</li>
-							<?php if (Auth::access('lecturer') || Auth::i_own_content($row)) : ?>
+							<?php if (Auth::access('supervisor') || Auth::i_own_content($row)) : ?>
 								<li class="nav-item">
-									<a class="nav-link <?= $page_tab == 'classes' ? 'active' : ''; ?>" href="<?= ROOT ?>/profile/<?= $row->user_id ?>?tab=classes">My Classes</a>
+									<a class="nav-link <?= $page_tab == 'departments' ? 'active' : ''; ?>" href="<?= ROOT ?>/profile/<?= $row->user_id ?>?tab=departments">My departments</a>
 								</li>
 
 								<li class="nav-item">
-									<a class="nav-link <?= $page_tab == 'tests' ? 'active' : ''; ?>" href="<?= ROOT ?>/profile/<?= $row->user_id ?>?tab=tests">Tests</a>
+									<a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?>" href="<?= ROOT ?>/profile/<?= $row->user_id ?>?tab=tasks">tasks</a>
 								</li>
 							<?php endif; ?>
 						</ul>
@@ -98,18 +98,18 @@
 								include(views_path('profile-tab-info'));
 								break;
 
-							case 'classes':
+							case 'departments':
 								// code...
-								if (Auth::access('lecturer') || Auth::i_own_content($row)) {
-									include(views_path('profile-tab-classes'));
+								if (Auth::access('supervisor') || Auth::i_own_content($row)) {
+									include(views_path('profile-tab-departments'));
 								} else {
 									include(views_path('access-denied'));
 								}
 								break;
 
-							case 'tests':
+							case 'tasks':
 								// code...
-								include(views_path('profile-tab-tests'));
+								include(views_path('profile-tab-tasks'));
 								break;
 
 							default:

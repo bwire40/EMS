@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -20,7 +20,7 @@
             <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <h5>Classes</h5>
+                <h5>departments</h5>
                 <nav class="navbar navbar-light bg-light">
                     <form class="form-inline">
                         <div class="input-group">
@@ -30,14 +30,14 @@
                             <input name="find" value="<?= isset($_GET['find']) ? $_GET['find'] : ''; ?>" type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
                         </div>
                     </form>
-                    <?php if (Auth::access('lecturer')) : ?>
-                        <a href="<?= ROOT ?>/classes/add">
+                    <?php if (Auth::access('supervisor')) : ?>
+                        <a href="<?= ROOT ?>/departments/add">
                             <button class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Add New</button>
                         </a>
                     <?php endif; ?>
                 </nav>
 
-                <?php include(views_path('classes')) ?>
+                <?php include(views_path('departments')) ?>
 
             </div>
         </div>

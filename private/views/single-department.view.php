@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -24,7 +24,7 @@
 
                     <div class="row">
                         <center>
-                            <h4><?= esc(ucwords($row->class)) ?></h4>
+                            <h4><?= esc(ucwords($row->department)) ?></h4>
                         </center>
                         <table class="table table-hover table-striped table-bordered">
                             <tr>
@@ -38,20 +38,20 @@
                     </div>
 
                     <ul class="nav nav-tabs">
-                        <?php if (Auth::access('lecturer')) : ?>
+                        <?php if (Auth::access('supervisor')) : ?>
 
                             <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'lecturers' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_class/<?= $row->class_id ?>?tab=lecturers">Lecturers</a>
+                                <a class="nav-link <?= $page_tab == 'supervisors' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=supervisors">supervisors</a>
                             </li>
                         <?php endif; ?>
 
                         <li class="nav-item">
-                            <a class="nav-link <?= $page_tab == 'students' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_class/<?= $row->class_id ?>?tab=students">Students</a>
+                            <a class="nav-link <?= $page_tab == 'employees' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=employees">employees</a>
                         </li>
 
-                        <?php if (Auth::access('lecturer')) : ?>
+                        <?php if (Auth::access('supervisor')) : ?>
                             <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'tests' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_class/<?= $row->class_id ?>?tab=tests">Tests</a>
+                                <a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">tasks</a>
                             </li>
                         <?php endif; ?>
 
@@ -62,24 +62,24 @@
                     <?php
 
                     switch ($page_tab) {
-                        case 'lecturers':
+                        case 'supervisors':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-lecturers'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-supervisors'));
                             } else {
                                 include(views_path('access-denied'));
                             }
                             break;
 
-                        case 'students':
+                        case 'employees':
                             // code...
-                            include(views_path('class-tab-students'));
+                            include(views_path('class-tab-employees'));
                             break;
 
-                        case 'tests':
+                        case 'tasks':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-tests'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-tasks'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -87,7 +87,7 @@
 
                         case 'test-add':
                             // code...
-                            if (Auth::access('lecturer')) {
+                            if (Auth::access('supervisor')) {
                                 include(views_path('class-tab-test-add'));
                             } else {
                                 include(views_path('access-denied'));
@@ -106,10 +106,10 @@
                             break;
 
 
-                        case 'lecturer-add':
+                        case 'supervisor-add':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-lecturers-add'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-supervisors-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -117,23 +117,23 @@
                             break;
                         case 'student-add':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-students-add'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-employees-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
 
                             break;
 
-                        case 'lecturer-remove':
+                        case 'supervisor-remove':
                             // code...
-                            include(views_path('class-tab-lecturers-remove'));
+                            include(views_path('class-tab-supervisors-remove'));
 
                             break;
                         case 'student-remove':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-students-remove'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-employees-remove'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -141,18 +141,18 @@
 
                             break;
 
-                        case 'students-add':
+                        case 'employees-add':
                             // code...
-                            if (Auth::access('lecturer')) {
-                                include(views_path('class-tab-students-add'));
+                            if (Auth::access('supervisor')) {
+                                include(views_path('class-tab-employees-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
 
                             break;
-                        case 'tests-add':
+                        case 'tasks-add':
                             // code...
-                            include(views_path('class-tab-tests-add'));
+                            include(views_path('class-tab-tasks-add'));
 
                             break;
 

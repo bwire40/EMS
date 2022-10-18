@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -20,15 +20,15 @@
             <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <?php if ($row && $answered_test_row && $answered_test_row->submitted && !($row->disabled && Auth::access('student'))) : ?>
+                <?php if ($row && $taken_task_row && $taken_task_row->submitted && !($row->disabled && Auth::access('employee'))) : ?>
 
                     <div class="row">
                         <center>
-                            <h4><?= esc(ucwords($row->test)) ?></h4>
+                            <h4><?= esc(ucwords($row->task)) ?></h4>
                         </center>
                         <center class="row">
-                            <h5 class="col">Class: <?= $row->class->class ?></h5>
-                            <h5 class="col">Student: <?= $student_row->firstname ?> <?= $student_row->lastname ?></h5>
+                            <h5 class="col">Department: <?= $row->department->department ?></h5>
+                            <h5 class="col">Employee: <?= $employee_row->firstname ?> <?= $employee_row->lastname ?></h5>
                         </center>
 
                         <table class="table table-hover table-striped table-bordered">
@@ -43,7 +43,7 @@
                             <?php $active = $row->disabled ? "No" : "Yes"; ?>
                             <tr>
                                 <td><b>Class:</b> <?= $row->class->class ?></td>
-                                <td colspan="5"><b>Test Description:</b><br><?= esc($row->description) ?></td>
+                                <td colspan="5"><b>task Description:</b><br><?= esc($row->description) ?></td>
                             </tr>
                         </table>
                     </div>
@@ -54,7 +54,7 @@
                     switch ($page_tab) {
                         case 'view':
                             // code...
-                            include(views_path('mark-test-tab-view'));
+                            include(views_path('mark-task-tab-view'));
                             break;
 
 
@@ -68,7 +68,7 @@
 
                 <?php else : ?>
                     <center>
-                        <h4>That test was not found!</h4>
+                        <h4>That task was not found!</h4>
                     </center>
                 <?php endif; ?>
 

@@ -1,3 +1,8 @@
+<!-- Loader starts-->
+<div class="loader-wrapper">
+	<div class="theme-loader"></div>
+</div>
+<!-- Loader ends-->
 <?php $this->view('includes/header') ?>
 <title>Sign In!</title>
 <div class="container-fluid m-0 p-0">

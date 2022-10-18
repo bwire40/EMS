@@ -100,7 +100,7 @@ class Mark_task extends Controller
 		//if its a task un submit
 		if(isset($_GET['unsubmit'])){
 
-			$query = "update answered_tasks set submitted = 0,submitted_date = :sub_date where task_id = :task_id && user_id = :user_id limit 1";
+			$query = "update taken_tasks set submitted = 0,submitted_date = :sub_date where task_id = :task_id && user_id = :user_id limit 1";
 			$tasks->query($query,[
 				'task_id'=>$id,
 				'user_id'=>$user_id,
@@ -153,7 +153,7 @@ class Mark_task extends Controller
 		//if its set as marked
 		if(isset($_GET['set_marked']) && (get_mark_percentage($id,$user_id) >= 100)){
 
-			$query = "update answered_tasks set marked = 1,marked_by = :marked_by,marked_date = :mark_date, score = :score where task_id = :task_id && user_id = :user_id limit 1";
+			$query = "update taken_tasks set marked = 1,marked_by = :marked_by,marked_date = :mark_date, score = :score where task_id = :task_id && user_id = :user_id limit 1";
 			$tasks->query($query,[
 				'task_id'=>$id,
 				'user_id'=>$user_id,

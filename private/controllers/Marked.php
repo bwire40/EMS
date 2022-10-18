@@ -74,7 +74,7 @@ class Marked extends Controller
 			$all_tasks_string = "'".implode("','", $all_tasks)."'";
 			
 				// code...
-					$query = "select * from answered_tasks where test_id in ($all_tasks_string) && submitted = 1 && marked = 1 order by id desc";
+					$query = "select * from taken_tasks where test_id in ($all_tasks_string) && submitted = 1 && marked = 1 order by id desc";
 					$marked = $tasks->query($query);
 
 					if(is_array($marked)){

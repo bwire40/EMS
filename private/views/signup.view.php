@@ -1,6 +1,9 @@
 <?php $this->view('includes/header') ?>
 <title>Add User</title>
-
+<!-- Loader starts-->
+<div class="loader-wrapper">
+	<div class="theme-loader"></div>
+</div>
 <div class="container px-5">
 
 	<div class="row">
@@ -63,18 +66,6 @@
 						<div class="container">
 							<div class="row d-flex justify-content-center align-items-center">
 								<div class="col-2">
-									<i class="fa-solid fa-envelope text-warning col-3"></i>
-								</div>
-								<div class="col-10">
-									<input class="my-2 border-0 border-bottom border-3 form-control" value="<?= get_var('email') ?>" type="email" name="email" placeholder="Email">
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="form-group">
-						<div class="container">
-							<div class="row d-flex justify-content-center align-items-center">
-								<div class="col-2">
 									<i class="fa-solid fa-person-half-dress text-warning col-3"></i>
 								</div>
 								<div class="col-10">
@@ -94,14 +85,16 @@
 									<i class="fa-solid fa-ranking-star text-warning col-3"></i>
 								</div>
 								<div class="col-10">
-									<?php if ($mode == 'students') : ?>
-										<input type="hidden" value="student" name="rank">
+									<?php if ($mode == 'employees') : ?>
+										<select class="my-2 border-0 border-bottom border-3 form-control" name="rank" id="emp">
+											<option value="employee">Employee</option>
+										</select>
 									<?php else : ?>
 										<select class="my-2 border-0 border-bottom border-3 form-control" name="rank">
 											<option <?= get_select('rank', '') ?> value="">--Select a Rank--</option>
-											<option <?= get_select('rank', 'student') ?> value="student">Student</option>
+											<option <?= get_select('rank', 'employee') ?> value="employee">employee</option>
 											<option <?= get_select('rank', 'reception') ?> value="reception">Reception</option>
-											<option <?= get_select('rank', 'lecturer') ?> value="lecturer">Lecturer</option>
+											<option <?= get_select('rank', 'supervisor') ?> value="supervisor">supervisor</option>
 											<option <?= get_select('rank', 'admin') ?> value="admin">Admin</option>
 
 											<?php if (Auth::getRank() == 'super_admin') : ?>
@@ -121,7 +114,7 @@
 									<i class="fa-solid fa-lock text-warning col-3"></i>
 								</div>
 								<div class="col-10">
-									<input class="my-2 form-control border-0 border-bottom border-3" value="<?= get_var('password') ?>" type="text" name="password" placeholder="Password">
+									<input class="my-2 form-control border-0 border-bottom border-3" value="<?= get_var('password') ?>" type="password" name="password" placeholder="Password">
 								</div>
 							</div>
 						</div>
@@ -145,8 +138,8 @@
 									<button class="btn btn-warning shadow float-end rounded" style="width: 100%;">Add User</button>
 								</div>
 								<div class="col-6">
-									<?php if ($mode == 'students') : ?>
-										<a href="<?= ROOT ?>/students">
+									<?php if ($mode == 'employees') : ?>
+										<a href="<?= ROOT ?>/employees">
 											<button type="button" class="btn shadow btn-md btn-secondary rounded" style="width: 100%;">Cancel</button>
 										</a>
 									<?php else : ?>

@@ -1,11 +1,11 @@
 <?php $this->view('includes/header') ?>
-<!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<!-- Branch name -->
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
-<!-- <div class="loader-wrapper">
+<div class="loader-wrapper">
 	<div class="theme-loader"></div>
-</div> -->
+</div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
 <div class="page-wrapper compact-sidebar" id="pageWrapper">
@@ -70,9 +70,9 @@
 
                                     <select class="my-2 form-control" name="rank">
                                         <option <?= get_select('rank', $row->rank) ?> value="<?= $row->rank ?>"><?= ucwords($row->rank) ?></option>
-                                        <option <?= get_select('rank', 'student') ?> value="student">Student</option>
+                                        <option <?= get_select('rank', 'employee') ?> value="employee">employee</option>
                                         <option <?= get_select('rank', 'reception') ?> value="reception">Reception</option>
-                                        <option <?= get_select('rank', 'lecturer') ?> value="lecturer">Lecturer</option>
+                                        <option <?= get_select('rank', 'supervisor') ?> value="supervisor">supervisor</option>
                                         <option <?= get_select('rank', 'admin') ?> value="admin">Admin</option>
 
                                         <?php if (Auth::getRank() == 'super_admin') : ?>

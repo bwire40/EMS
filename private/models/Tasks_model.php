@@ -107,7 +107,7 @@ class Tasks_model extends Model
         $db = new Database();
         $arr = ['task_id'=>$task_id,'user_id'=>$user_id];
 
-        $res = $db->query("select * from answered_tasks where task_id = :task_id && user_id = :user_id limit 1",$arr);
+        $res = $db->query("select * from taken_tasks where task_id = :task_id && user_id = :user_id limit 1",$arr);
     
         if(is_array($res))
         {
@@ -123,8 +123,8 @@ class Tasks_model extends Model
         $task = new tasks_model();
         if(Auth::access('admin')){
 
-            $query = "select * from answered_tasks where task_id in (select task_id from tasks where branch_id = :branch_id) && submitted = 1 && marked = 0 && year(date) = :branch_year";
-            $arr['branch_id'] = Auth::getbranch_id();
+            $query = "select * from taken_tasks where task_id in (select task_id from tasks where branch_id = :branch_id) && submitted = 1 && marked = 0 && year(date) = :branch_year";
+            $arr['branch_id'] = Auth::getBranch_id();
             $arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
             $to_mark = $task->query($query,$arr);
@@ -134,7 +134,7 @@ class Tasks_model extends Model
             $arr['user_id'] = Auth::getUser_id();
             $arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
-            $query = "select * from answered_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `dept_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year";
+            $query = "select * from taken_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `dept_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year";
             $to_mark = $task->query($query,$arr);
       
         }
