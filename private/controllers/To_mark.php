@@ -9,43 +9,43 @@ class To_mark extends Controller
 	function index()
 	{
 		// code...
-		if(!Auth::access('lecturer'))
+		if(!Auth::access('supervisor'))
 		{
 			$this->redirect('access-denied');
 		}
 
-		$test = new Tests_model();
+		$task = new Tasks_model();
 
-		$school_id = Auth::getSchool_id();
+		$branch_id = Auth::getbranch_id();
 
 		if(Auth::access('admin')){
 
-			$query = "select * from answered_tests where test_id in (select test_id from tests where school_id = :school_id) && submitted = 1 && marked = 0 && year(date) = :school_year order by id desc";
-			$arr['school_id'] = $school_id;
-			$arr['school_year'] = !empty($_SESSION['SCHOOL_YEAR']->year) ? $_SESSION['SCHOOL_YEAR']->year : date("Y",time());
+			$query = "select * from taken_tasks where task_id in (select task_id from tasks where branch_id = :branch_id) && submitted = 1 && marked = 0 && year(date) = :branch_year order by id desc";
+			$arr['branch_id'] = $branch_id;
+			$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select * from tests where school_id = :school_id && (test like :find) && year(date) = :school_year order by id desc";
+	 			$query = "select * from tasks where branch_id = :branch_id && (task like :find) && year(date) = :branch_year order by id desc";
 	 			$arr['find'] = $find;
 	 		}
 
-			$to_mark = $test->query($query,$arr);
+			$to_mark = $task->query($query,$arr);
  		}else{
 
- 			$mytable = "class_lecturers";
+ 			$mytable = "class_supervisors";
   			$arr['user_id'] = Auth::getUser_id();
- 		 	$arr['school_year'] = !empty($_SESSION['SCHOOL_YEAR']->year) ? $_SESSION['SCHOOL_YEAR']->year : date("Y",time());
+ 		 	$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
- 		 	$query = "select * from answered_tests where test_id in (select test_id from tests where class_id in (SELECT class_id FROM `class_lecturers` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :school_year order by id desc";
-  		 	$to_mark = $test->query($query,$arr);
+ 		 	$query = "select * from taken_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `class_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year order by id desc";
+  		 	$to_mark = $task->query($query,$arr);
   		 	
 			/*
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select tests.test, {$mytable}.* from $mytable join tests on tests.test_id = {$mytable}.test_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tests.test like :find ";
+	 			$query = "select tasks.task, {$mytable}.* from $mytable join tasks on tasks.task_id = {$mytable}.task_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tasks.task like :find ";
 	 			$arr['find'] = $find;
 	 		}
 			*/
@@ -54,12 +54,12 @@ class To_mark extends Controller
  		}
 
 		if($to_mark){
-			//get test row data
+			//get task row data
 			foreach ($to_mark as $key => $value) {
 				// code...
-				$a = $test->first('test_id',$value->test_id);
+				$a = $task->first('task_id',$value->task_id);
 				if($a){
-					$to_mark[$key]->test_details = $a;
+					$to_mark[$key]->task_details = $a;
 				}
 			}
 		}
@@ -69,7 +69,7 @@ class To_mark extends Controller
 
 		$this->view('to-mark',[
 			'crumbs'=>$crumbs,
-			'test_rows'=>$to_mark
+			'task_rows'=>$to_mark
 		]);
 		
 	}

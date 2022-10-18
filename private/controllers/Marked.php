@@ -9,53 +9,53 @@ class Marked extends Controller
 	function index()
 	{
 		// code...
-		if(!Auth::access('lecturer'))
+		if(!Auth::access('supervisor'))
 		{
 			$this->redirect('access-denied');
 		}
 
-		$tests = new Tests_model();
-		$school_id = Auth::getSchool_id();
+		$tasks = new Tasks_model();
+		$branch_id = Auth::getBranch_id();
 
 		if(Auth::access('admin')){
 
-			$query = "select * from tests where school_id = :school_id && year(date) = :school_year order by id desc";
-			$arr['school_id'] = $school_id;
-			$arr['school_year'] = !empty($_SESSION['SCHOOL_YEAR']->year) ? $_SESSION['SCHOOL_YEAR']->year : date("Y",time());
+			$query = "select * from tasks where branch_id = :branch_id && year(date) = :branch_year order by id desc";
+			$arr['branch_id'] = $branch_id;
+			$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select * from tests where school_id = :school_id && (test like :find) && year(date) = :school_year order by id desc";
+	 			$query = "select * from tasks where branch_id = :branch_id && (test like :find) && year(date) = :branch_year order by id desc";
 	 			$arr['find'] = $find;
 	 		}
 
-			$data = $tests->query($query,$arr);
+			$data = $tasks->query($query,$arr);
  		}else{
 
 
- 			$mytable = "class_lecturers";
+ 			$mytable = "dept_supervisors";
   		 
-			$query = "select * from $mytable where user_id = :user_id && disabled = 0 && year(date) = :school_year";
+			$query = "select * from $mytable where user_id = :user_id && disabled = 0 && year(date) = :branch_year";
  			$arr['user_id'] = Auth::getUser_id();
- 			$arr['school_year'] = !empty($_SESSION['SCHOOL_YEAR']->year) ? $_SESSION['SCHOOL_YEAR']->year : date("Y",time());
+ 			$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select tests.test, {$mytable}.* from $mytable join tests on tests.test_id = {$mytable}.test_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tests.test like :find && year(tests.date) = :school_year";
+	 			$query = "select tasks.test, {$mytable}.* from $mytable join tasks on tasks.test_id = {$mytable}.test_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tasks.test like :find && year(tasks.date) = :branch_year";
 	 			$arr['find'] = $find;
 	 		}
 
-			$arr['stud_classes'] = $tests->query($query,$arr);
+			$arr['emp_departments'] = $tasks->query($query,$arr);
 
-			//read all tests from the selectd classes
+			//read all tasks from the selectd classes
 			$data = [];
-			if($arr['stud_classes']){
-				foreach ($arr['stud_classes'] as $key => $arow) {
+			if($arr['emp_departments']){
+				foreach ($arr['emp_departments'] as $key => $arow) {
 					// code...
- 					$query = "select * from tests where class_id = :class_id";
- 					$a = $tests->query($query,['class_id'=>$arow->class_id]);
+ 					$query = "select * from tasks where department_is = :department_is";
+ 					$a = $tasks->query($query,['department_is'=>$arow->department_is]);
  					if(is_array($a)){
  						$data = array_merge($data,$a);
  					} 					
@@ -66,22 +66,22 @@ class Marked extends Controller
  
  		}
 
-		//get all submitted tests
+		//get all submitted tasks
 		$marked = array();
 		if($data){
 
-			$all_tests = array_column($data, 'test_id');
-			$all_tests_string = "'".implode("','", $all_tests)."'";
+			$all_tasks = array_column($data, 'test_id');
+			$all_tasks_string = "'".implode("','", $all_tasks)."'";
 			
 				// code...
-					$query = "select * from answered_tests where test_id in ($all_tests_string) && submitted = 1 && marked = 1 order by id desc";
-					$marked = $tests->query($query);
+					$query = "select * from answered_tasks where test_id in ($all_tasks_string) && submitted = 1 && marked = 1 order by id desc";
+					$marked = $tasks->query($query);
 
 					if(is_array($marked)){
 
 						foreach ($marked as $key => $value) {
 							// code...
-							$test_details = $tests->first('test_id',$marked[$key]->test_id);
+							$test_details = $tasks->first('test_id',$marked[$key]->test_id);
 							$marked[$key]->test_details = $test_details;
 
 						}

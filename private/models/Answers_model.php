@@ -9,12 +9,12 @@ class Answers_model extends Model
 
 	protected $allowedColumns = [
         'user_id',
-        'question_id',
+        'instruction_id',
         'date',
-        'test_id',
+        'task_id',
         'answer',
-        'answer_mark',
-        'answer_comment',
+        'task_mark',
+        'task_comment',
     ];
 
     protected $beforeInsert = [];

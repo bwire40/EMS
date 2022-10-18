@@ -15,12 +15,12 @@ class User extends Model
         'rank',
         'date',
         'image',
-        'school_id',
+        'branch_id',
     ];
 
     protected $beforeInsert = [
         'make_user_id',
-        'make_school_id',
+        'make_branch_id',
         'hash_password'
     ];
 
@@ -115,10 +115,10 @@ class User extends Model
     }
 
 
-    public function make_school_id($data)
+    public function make_branch_id($data)
     {
-        if(isset($_SESSION['USER']->school_id)){
-            $data['school_id'] = $_SESSION['USER']->school_id;
+        if(isset($_SESSION['USER']->branch_id)){
+            $data['branch_id'] = $_SESSION['USER']->branch_id;
         }
         return $data;
     }

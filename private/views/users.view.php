@@ -1,6 +1,6 @@
 <?php $this->view('includes/header') ?>
 <!-- school name -->
-<title><?= Auth::getSchool_name() ?></title>
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
 <!-- <div class="loader-wrapper">

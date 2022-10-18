@@ -1,7 +1,7 @@
 <?php
 
 /**
- * marked single tests view controller
+ * marked single tasks view controller
  */
 class Marked_single extends Controller
 {
@@ -15,18 +15,18 @@ public function index($id = '',$user_id = '')
 			$this->redirect('access_denied');
 		}
 
-		$tests = new Tests_model();
-		$row = $tests->first('test_id',$id);
+		$tasks = new Tasks_model();
+		$row = $tasks->first('task_id',$id);
 		
 		$answers = new Answers_model();
-		$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && test_id = :test_id ";
+		$query = "select instruction_id,answer,answer_mark from answers where user_id = :user_id && task_id = :task_id ";
 		$saved_answers = $answers->query($query,[
 			'user_id' => $user_id,
-			'test_id' => $id,
+			'task_id' => $id,
 		]);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['tests','tests'];
+		$crumbs[] = ['tasks','tasks'];
 
 		if($row){
 			$crumbs[] = [$row->test,''];
@@ -42,25 +42,25 @@ public function index($id = '',$user_id = '')
 		$offset = $pager->offset;
 
 		$results = false;
-		$quest = new Questions_model();
-		$questions = $quest->where('test_id',$id,'asc',$limit,$offset);
-		$all_questions = $quest->query('select * from test_questions where test_id = :test_id',['test_id'=>$id]);
+		$instruction = new instructions_model();
+		$instructions = $instruction->where('task_id',$id,'asc',$limit,$offset);
+		$all_instructions = $instruction->query('select * from test_instructions where task_id = :task_id',['task_id'=>$id]);
 		
-		$total_questions = is_array($all_questions) ? count($all_questions) : 0;
+		$total_instructions = is_array($all_instructions) ? count($all_instructions) : 0;
 
 	 
-		$data['answered_test_row'] 	= $tests->get_answered_test($id,$user_id);
+		$data['taken_task_row'] 	= $tasks->get_taken_task($id,$user_id);
 
 		//set submitted variable
 		$data['submitted'] = false;
-		if(isset($data['answered_test_row']->submitted) && $data['answered_test_row']->submitted == 1)
+		if(isset($data['taken_task_row']->submitted) && $data['taken_task_row']->submitted == 1)
 		{
 			$data['submitted'] = true;
 		}
 
 		//set marked variable
 		$data['marked'] = false;
-		if(isset($data['answered_test_row']->marked) && $data['answered_test_row']->marked == 1)
+		if(isset($data['taken_task_row']->marked) && $data['taken_task_row']->marked == 1)
 		{
 			$data['marked'] = true;
 		}
@@ -68,18 +68,18 @@ public function index($id = '',$user_id = '')
 		
 
 		//get student information
-		if($data['answered_test_row']){
+		if($data['taken_task_row']){
 			
 			$user = new User();
-			$data['student_row'] = $user->first('user_id',$data['answered_test_row']->user_id);
+			$data['employee_row'] = $user->first('user_id',$data['taken_task_row']->user_id);
 		}
 
 		$data['row'] 		= $row;
  		$data['crumbs'] 	= $crumbs;
 		$data['page_tab'] 	= $page_tab;
-		$data['questions'] 	= $questions;
-		$data['total_questions'] 	= $total_questions;
-		$data['all_questions'] 	= $all_questions;
+		$data['instructions'] 	= $instructions;
+		$data['total_instructions'] 	= $total_instructions;
+		$data['all_instructions'] 	= $all_instructions;
 		$data['results'] 	= $results;
 		$data['errors'] 	= $errors;
 		$data['pager'] 		= $pager;

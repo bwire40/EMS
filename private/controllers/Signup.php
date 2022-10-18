@@ -36,7 +36,7 @@ class Signup extends Controller
  					$user->insert($_POST);
  				}
 
- 				$redirect = $mode == 'students' ? 'students':'users';
+ 				$redirect = $mode == 'employees' ? 'employees':'users';
  				$this->redirect($redirect);
  			}else
  			{

@@ -54,21 +54,21 @@ class Auth
 		return 'Unknown';
 	}
 
-	public static function switch_school($id)
+	public static function switch_branch($id)
 	{
 		if(isset($_SESSION['USER']) && $_SESSION['USER']->rank == 'super_admin')
 		{
 			$user = new User();
-			$school = new School();
+			$branch = new Branch();
 
-			if($row = $school->where('id',$id))
+			if($row = $branch->where('id',$id))
 			{
 				$row = $row[0];
- 				$arr['school_id'] = $row->school_id;
+ 				$arr['branch_id'] = $row->branch_id;
 
 				$user->update($_SESSION['USER']->id,$arr);
- 				$_SESSION['USER']->school_id = $row->school_id;
-				$_SESSION['USER']->school_name = $row->school;
+ 				$_SESSION['USER']->branch_id = $row->branch_id;
+				$_SESSION['USER']->branch_name = $row->branch;
 
 			}
 			
@@ -79,7 +79,7 @@ class Auth
 	}
 
 
-	public static function access($rank = 'student')
+	public static function access($rank = 'employee')
 	{
 		// code...
 		if(!isset($_SESSION['USER']))
@@ -89,11 +89,11 @@ class Auth
 
 		$logged_in_rank = $_SESSION['USER']->rank;
 
-		$RANK['super_admin'] 	= ['super_admin','admin','lecturer','reception','student'];
-		$RANK['admin'] 			= ['admin','lecturer','reception','student'];
-		$RANK['lecturer'] 		= ['lecturer','reception','student'];
-		$RANK['reception'] 		= ['reception','student'];
-		$RANK['student'] 		= ['student'];
+		$RANK['super_admin'] 	= ['super_admin','admin','supervisor','reception','employee'];
+		$RANK['admin'] 			= ['admin','supervisor','reception','employee'];
+		$RANK['supervisor'] 		= ['supervisor','reception','employee'];
+		$RANK['reception'] 		= ['reception','employee'];
+		$RANK['employee'] 		= ['employee'];
 
 		if(!isset($RANK[$logged_in_rank]))
 		{

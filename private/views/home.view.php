@@ -1,7 +1,7 @@
 <?php $this->view('includes/header') ?>
 
 
-<title> <?= Auth::getSchool_name() ?> Dashboard</title>
+<title> <?= Auth::getBranch_name() ?> Dashboard</title>
 
 <!-- Loader starts-->
 <div class="loader-wrapper">
@@ -156,12 +156,12 @@
 
 						<?php if (Auth::access('super_admin')) : ?>
 							<div class="card col-3 shadow rounded m-4 p-0 border">
-								<a href="<?= ROOT ?>/schools">
-									<div class="card-header">SCHOOLS</div>
+								<a href="<?= ROOT ?>/branches">
+									<div class="card-header">branches</div>
 									<h1 class="text-center">
 										<i class="fa fa-graduation-cap"></i>
 									</h1>
-									<div class="card-footer">View all schools</div>
+									<div class="card-footer">View all branches</div>
 								</a>
 							</div>
 						<?php endif; ?>
@@ -180,33 +180,33 @@
 
 						<?php if (Auth::access('reception')) : ?>
 							<div class="card col-3 shadow rounded m-4 p-0 border">
-								<a href="<?= ROOT ?>/students">
-									<div class="card-header">STUDENTS</div>
+								<a href="<?= ROOT ?>/employees">
+									<div class="card-header">employees</div>
 									<h1 class="text-center">
 										<i class="fa fa-user-graduate"></i>
 									</h1>
-									<div class="card-footer">View all students</div>
+									<div class="card-footer">View all employees</div>
 								</a>
 							</div>
 						<?php endif; ?>
 
 						<div class="card col-3 shadow rounded m-4 p-0 border">
-							<a href="<?= ROOT ?>/classes">
-								<div class="card-header">CLASSES</div>
+							<a href="<?= ROOT ?>/departments">
+								<div class="card-header">departments</div>
 								<h1 class="text-center">
 									<i class="fa fa-university"></i>
 								</h1>
-								<div class="card-footer">View all classes</div>
+								<div class="card-footer">View all departments</div>
 							</a>
 						</div>
 
 						<div class="card col-3 shadow rounded m-4 p-0 border">
-							<a href="<?= ROOT ?>/tests">
-								<div class="card-header">TESTS</div>
+							<a href="<?= ROOT ?>/tasks">
+								<div class="card-header">tasks</div>
 								<h1 class="text-center">
 									<i class="fa fa-file-signature"></i>
 								</h1>
-								<div class="card-footer">View all tests</div>
+								<div class="card-footer">View all tasks</div>
 							</a>
 						</div>
 

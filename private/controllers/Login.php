@@ -20,9 +20,9 @@ class Login extends Controller
  				$row = $row[0];
  				if(password_verify($_POST['password'], $row->password))
  				{
- 					$school = new School();
- 					$school_row = $school->first('school_id',$row->school_id);
- 					$row->school_name = $school_row->school;
+ 					$branch = new Branch();
+ 					$branch_row = $branch->first('branch_id',$row->branch_id);
+ 					$row->branch_name = $branch_row->branch;
  					
  					Auth::authenticate($row);
  					$this->redirect('/home');	

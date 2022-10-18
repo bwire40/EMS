@@ -37,14 +37,14 @@ class Make_pdf extends Controller
 		   
 		]);
 
-		$html = file_get_contents(ROOT.'/make_test_pdf/'.$id.'/'.$user_id);
+		$html = file_get_contents(ROOT.'/make_task_pdf/'.$id.'/'.$user_id);
 		$mpdf->WriteHTML($html);
 		
 		//get user details
 		$user_class = new User();
 		$user_row = $user_class->first('user_id',$user_id);
 
-		$file_name = $folder.$user_row->firstname.'_'.$user_row->lastname.'_test_results_'.date("Y-m-d_H_i_s",time()).'.pdf';
+		$file_name = $folder.$user_row->firstname.'_'.$user_row->lastname.'_task_results_'.date("Y-m-d_H_i_s",time()).'.pdf';
 		
 		$mpdf->Output($file_name);
 

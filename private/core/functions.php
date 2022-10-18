@@ -115,46 +115,46 @@ function upload_image($FILES)
 	return false;
 }
 
-function has_taken_test($test_id)
+function has_taken_task($task_id)
 {
 
 	return "No";
 }
 
-function can_take_test($my_test_id)
+function can_take_task($my_task_id)
 {
-	$class = new Classes_model();
-	$mytable = "class_students";
-	if(Auth::getRank() != "student"){
+	$department = new Departments_model();
+	$mytable = "dept_employees";
+	if(Auth::getRank() != "employee"){
 		return false;
 	}
 	
 	$query = "select * from $mytable where user_id = :user_id && disabled = 0";
-	$data['stud_classes'] = $class->query($query,['user_id'=>Auth::getUser_id()]);
+	$data['emp_departments'] = $department->query($query,['user_id'=>Auth::getUser_id()]);
 
-	$data['student_classes'] = array();
-	if($data['stud_classes']){
-		foreach ($data['stud_classes'] as $key => $arow) {
+	$data['employee_departments'] = array();
+	if($data['emp_departments']){
+		foreach ($data['emp_departments'] as $key => $arow) {
 			// code...
-			$data['student_classes'][] = $class->first('class_id',$arow->class_id);
+			$data['employee_departments'][] = $department->first('department_id',$arow->department_id);
 		}
 	}
 
 	//collect class id's
-	$class_ids = [];
-	foreach ($data['student_classes'] as $key => $class_row) {
+	$department_ids = [];
+	foreach ($data['employee_departments'] as $key => $department_row) {
 		// code...
-		$class_ids[] = $class_row->class_id;
+		$department_ids[] = $department_row->department_id;
 	}
 	
-	$id_str = "'" . implode("','", $class_ids) . "'";
-	$query = "select * from tests where class_id in ($id_str)";
+	$id_str = "'" . implode("','", $department_ids) . "'";
+	$query = "select * from tasks where department_id in ($id_str)";
 
-	$tests_model = new Tests_model();
-	$tests = $tests_model->query($query);
+	$tasks_model = new Tasks_model();
+	$tasks = $tasks_model->query($query);
 
-	$my_tests = array_column($tests, 'test_id');
-	if(in_array($my_test_id, $my_tests)){
+	$my_tasks = array_column($tasks, 'task_id');
+	if(in_array($my_task_id, $my_tasks)){
 		return true;
 	}
 	return false;
@@ -169,7 +169,7 @@ function get_answer($saved_answers,$id)
 
         foreach ($saved_answers as $row) {
             // code...
-            if($id == $row->question_id)
+            if($id == $row->instruction_id)
             {
                 return $row->answer;
             }
@@ -186,7 +186,7 @@ function get_mark($saved_answers,$id)
 
         foreach ($saved_answers as $row) {
             // code...
-            if($id == $row->question_id)
+            if($id == $row->instruction_id)
             {
                 return $row->answer_mark;
             }
@@ -203,7 +203,7 @@ function get_answer_mark($saved_answers,$id)
 
         foreach ($saved_answers as $row) {
             // code...
-            if($id == $row->question_id)
+            if($id == $row->instruction_id)
             {
                 return $row->answer_mark;
             }
@@ -214,25 +214,25 @@ function get_answer_mark($saved_answers,$id)
 }
 
 
-function get_answer_percentage($test_id,$user_id)
+function get_answer_percentage($task_id,$user_id)
 {
 
-	$quest = new Questions_model();
-	$questions = $quest->query('select * from test_questions where test_id = :test_id',['test_id'=>$test_id]);
+	$instruction = new Instructions_model();
+	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();
-	$query = "select question_id,answer from answers where user_id = :user_id && test_id = :test_id ";
+	$query = "select instruction_id,answer from answers where user_id = :user_id && task_id = :task_id ";
 	$saved_answers = $answers->query($query,[
 		'user_id' => $user_id,
-		'test_id' => $test_id,
+		'task_id' => $task_id,
 	]);
 
     $total_answer_count = 0;
     if(!empty($questions))
     {
-        foreach ($questions as $quest) {
+        foreach ($questions as $instruction) {
             // code...
-            $answer = get_answer($saved_answers,$quest->id);
+            $answer = get_answer($saved_answers,$instruction->id);
             if(trim($answer) != ""){
                 $total_answer_count++;
             }
@@ -241,34 +241,34 @@ function get_answer_percentage($test_id,$user_id)
 
     if($total_answer_count > 0)
     {
-        $total_questions = count($questions);
+        $total_instructions = count($instructions);
 
-        return round(($total_answer_count / $total_questions) * 100);
+        return round(($total_answer_count / $total_instructions) * 100);
     }
 
     return 0;
 }
 
 
-function get_mark_percentage($test_id,$user_id)
+function get_mark_percentage($task_id,$user_id)
 {
 
-	$quest = new Questions_model();
-	$questions = $quest->query('select * from test_questions where test_id = :test_id',['test_id'=>$test_id]);
+	$instruction = new Instructions_model();
+	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();
-	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && test_id = :test_id ";
+	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && task_id = :task_id ";
 	$saved_answers = $answers->query($query,[
 		'user_id' => $user_id,
-		'test_id' => $test_id,
+		'test_id' => $task_id,
 	]);
 
     $total_answer_count = 0;
     if(!empty($questions))
     {
-        foreach ($questions as $quest) {
+        foreach ($questions as $instruction) {
             // code...
-            $answer = get_mark($saved_answers,$quest->id);
+            $answer = get_mark($saved_answers,$instruction->id);
             if(trim($answer) > 0){
                 $total_answer_count++;
             }
@@ -277,34 +277,34 @@ function get_mark_percentage($test_id,$user_id)
 
     if($total_answer_count > 0)
     {
-        $total_questions = count($questions);
+        $total_instructions = count($instructions);
 
-        return round(($total_answer_count / $total_questions) * 100);
+        return round(($total_answer_count / $total_instructions) * 100);
     }
 
     return 0;
 }
 
 
-function get_score_percentage($test_id,$user_id)
+function get_score_percentage($task_id,$user_id)
 {
 
-	$quest = new Questions_model();
-	$questions = $quest->query('select * from test_questions where test_id = :test_id',['test_id'=>$test_id]);
+	$instruction = new Questions_model();
+	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();
-	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && test_id = :test_id ";
+	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && task_id = :task_id ";
 	$saved_answers = $answers->query($query,[
 		'user_id' => $user_id,
-		'test_id' => $test_id,
+		'test_id' => $task_id,
 	]);
 
     $total_answer_count = 0;
-    if(!empty($questions))
+    if(!empty($instructions))
     {
-        foreach ($questions as $quest) {
+        foreach ($instructions as $instruction) {
             // code...
-            $answer = get_mark($saved_answers,$quest->id);
+            $answer = get_mark($saved_answers,$instruction->id);
             if(trim($answer) == 1){
                 $total_answer_count++;
             }
@@ -313,23 +313,23 @@ function get_score_percentage($test_id,$user_id)
 
     if($total_answer_count > 0)
     {
-        $total_questions = count($questions);
+        $total_instructions = count($instructions);
 
-        return round(($total_answer_count / $total_questions) * 100);
+        return round(($total_answer_count / $total_instructions) * 100);
     }
 
     return 0;
 }
 
-function get_unsubmitted_tests()
+function get_unsubmitted_tasks()
 {
-	if(Auth::getRank() == "student")
+	if(Auth::getRank() == "employee")
 	{
 
-		$tests_class = new Tests_model();
-		$query = "select id from tests where class_id in (select class_id from class_students where user_id = :user_id) and test_id not in (select test_id from answered_tests where user_id = :user_id && submitted = 1) && disabled = 0";
+		$tasks_department = new Tasks_model();
+		$query = "select id from tasks where department_id in (select department_id from dept_employees where user_id = :user_id) and task_id not in (select task_id from taken_tasks where user_id = :user_id && submitted = 1) && disabled = 0";
 
-		$data = $tests_class->query($query,['user_id'=>Auth::getUser_id()]);
+		$data = $tasks_department->query($query,['user_id'=>Auth::getUser_id()]);
 
 		if($data){
 			return count($data);
@@ -339,17 +339,17 @@ function get_unsubmitted_tests()
 	return 0;
 }
 
-function get_unsubmitted_test_rows()
+function get_unsubmitted_tasks_row()
 {
-	if(Auth::getRank() == "student")
+	if(Auth::getRank() == "employee")
 	{
-		$tests_class = new Tests_model();
-		$query = "select test_id from tests where class_id in (select class_id from class_students where user_id = :user_id) and test_id not in (select test_id from answered_tests where user_id = :user_id && submitted = 1)";
+		$tasks_department = new Tasks_model();
+		$query = "select task_id from tasks where department_id in (select department_id from dept_employees where user_id = :user_id) and task_id not in (select task_id from taken_tasks where user_id = :user_id && submitted = 1)";
 
-		$data = $tests_class->query($query,['user_id'=>Auth::getUser_id()]);
+		$data = $tasks_department->query($query,['user_id'=>Auth::getUser_id()]);
 
 		if($data){
-			return array_column($data,'test_id');
+			return array_column($data,'task_id');
 		}
 	}
 
@@ -362,7 +362,7 @@ function get_years()
 	$arr = array();
 
 	$db = new Database();
-	$query = "select date from classes order by id asc limit 1";
+	$query = "select date from departments order by id asc limit 1";
 
 	$row = $db->query($query);
 	if($row){
@@ -390,17 +390,17 @@ function get_years()
 switch_year();
 function switch_year()
 {
-	if(!isset($_SESSION['SCHOOL_YEAR']))
+	if(!isset($_SESSION['BRANCH_YEAR']))
 	{
-		$_SESSION['SCHOOL_YEAR'] = (object)[];
-		$_SESSION['SCHOOL_YEAR']->year = date("Y",time());
+		$_SESSION['BRANCH_YEAR'] = (object)[];
+		$_SESSION['BRANCH_YEAR']->year = date("Y",time());
 	}
 
-	if(!empty($_GET['school_year']))
+	if(!empty($_GET['branch_year']))
 	{
-		$year = (int)$_GET['school_year'];
+		$year = (int)$_GET['branch_year'];
 
-		$_SESSION['SCHOOL_YEAR']->year = $year;
+		$_SESSION['BRANCH_YEAR']->year = $year;
 	}
 }
 

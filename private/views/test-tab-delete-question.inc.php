@@ -1,6 +1,6 @@
-<?php if(is_object($question)):?>
+<?php if(is_object($instruction)):?>
 
-<center><h5>Delete Question</h5></center>
+<center><h5>Delete instruction</h5></center>
 
 <form method="post" enctype="multipart/form-data">
 	
@@ -16,20 +16,20 @@
 		</div>
 		<?php endif;?>
 
-	<label>Question:</label>
-	<textarea readonly class="form-control" name="question" placeholder="Type your question here"><?=get_var('question',$question->question)?></textarea>
+	<label>instruction:</label>
+	<textarea readonly class="form-control" name="instruction" placeholder="Type your instruction here"><?=get_var('instruction',$instruction->instruction)?></textarea>
 	<div class="input-group mb-3 pt-3">
 	  <label class="input-group-text" for="inputGroupFile01">Comment(optional)</label>
-	  <input readonly type="text" name="comment" value="<?=get_var('comment',$question->comment)?>" class="form-control" placeholder="Comment">
+	  <input readonly type="text" name="comment" value="<?=get_var('comment',$instruction->comment)?>" class="form-control" placeholder="Comment">
 	</div>
  
 	<div>
-		<?php if(file_exists($question->image)):?>
-		<img src="<?=ROOT.'/'.$question->image?>" class="d-block mx-auto w-50">
+		<?php if(file_exists($instruction->image)):?>
+		<img src="<?=ROOT.'/'.$instruction->image?>" class="d-block mx-auto w-50">
 		<?php endif;?>
 	</div>
  
-	<a href="<?=ROOT?>/single_test/<?=$row->test_id?>">
+	<a href="<?=ROOT?>/single_testtask$row->test_id?>">
 		<button type="button" class="btn btn-primary"><i class="fa fa-chevron-left"></i>Back</button>
 	</a>
 
@@ -38,9 +38,9 @@
 </form>
 
 <?php else:?>
-	Sorry that question was not found!
+	Sorry that instruction was not found!
 	<br>
-	<a href="<?=ROOT?>/single_test/<?=$row->test_id?>">
+	<a href="<?=ROOT?>/single_task/<?=$row->test_id?>">
 		<button type="button" class="btn btn-primary"><i class="fa fa-chevron-left"></i>Back</button>
 	</a>
 <?php endif;?>
