@@ -65,7 +65,7 @@
                         case 'supervisors':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-supervisors'));
+                                include(views_path('department-tab-supervisors'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -73,52 +73,52 @@
 
                         case 'employees':
                             // code...
-                            include(views_path('class-tab-employees'));
+                            include(views_path('department-tab-employees'));
                             break;
 
                         case 'tasks':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-tasks'));
+                                include(views_path('department-tab-tasks'));
                             } else {
                                 include(views_path('access-denied'));
                             }
                             break;
 
-                        case 'test-add':
+                        case 'task-add':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-test-add'));
+                                include(views_path('department-tab-task-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
 
                             break;
 
-                        case 'test-edit':
+                        case 'task-edit':
                             // code...
-                            include(views_path('class-tab-test-edit'));
+                            include(views_path('department-tab-task-edit'));
                             break;
 
-                        case 'test-delete':
+                        case 'task-delete':
                             // code...
-                            include(views_path('class-tab-test-delete'));
+                            include(views_path('department-tab-task-delete'));
                             break;
 
 
                         case 'supervisor-add':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-supervisors-add'));
+                                include(views_path('department-tab-supervisors-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
 
                             break;
-                        case 'student-add':
+                        case 'employee-add':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-employees-add'));
+                                include(views_path('department-tab-employees-add.'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -127,13 +127,13 @@
 
                         case 'supervisor-remove':
                             // code...
-                            include(views_path('class-tab-supervisors-remove'));
+                            include(views_path('department-tab-supervisors-remove'));
 
                             break;
-                        case 'student-remove':
+                        case 'employee-remove':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-employees-remove'));
+                                include(views_path('department-tab-employees-remove'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -144,7 +144,7 @@
                         case 'employees-add':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('class-tab-employees-add'));
+                                include(views_path('department-tab-employees-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }
@@ -152,7 +152,7 @@
                             break;
                         case 'tasks-add':
                             // code...
-                            include(views_path('class-tab-tasks-add'));
+                            include(views_path('department-tab-tasks-add'));
 
                             break;
 
@@ -166,7 +166,7 @@
 
                 <?php else : ?>
                     <center>
-                        <h4>That class was not found!</h4>
+                        <h4>That department was not found!</h4>
                     </center>
                 <?php endif; ?>
 

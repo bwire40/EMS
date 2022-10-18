@@ -54,8 +54,8 @@ class Marked extends Controller
 			if($arr['emp_departments']){
 				foreach ($arr['emp_departments'] as $key => $arow) {
 					// code...
- 					$query = "select * from tasks where department_is = :department_is";
- 					$a = $tasks->query($query,['department_is'=>$arow->department_is]);
+ 					$query = "select * from tasks where department_id = :department_id";
+ 					$a = $tasks->query($query,['department_id'=>$arow->department_id]);
  					if(is_array($a)){
  						$data = array_merge($data,$a);
  					} 					

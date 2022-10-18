@@ -34,11 +34,11 @@ class To_mark extends Controller
 			$to_mark = $task->query($query,$arr);
  		}else{
 
- 			$mytable = "class_supervisors";
+ 			$mytable = "dept_supervisors";
   			$arr['user_id'] = Auth::getUser_id();
  		 	$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
- 		 	$query = "select * from taken_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `class_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year order by id desc";
+ 		 	$query = "select * from taken_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `dept_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year order by id desc";
   		 	$to_mark = $task->query($query,$arr);
   		 	
 			/*

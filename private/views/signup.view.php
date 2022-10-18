@@ -13,7 +13,7 @@
 				<form method="post" class="p-2">
 
 					<img src="<?= ROOT ?>/assets/logo.png" class="d-block mx-auto" style="width:40%;">
-					<h2 class="text-center text-warning fw-bold opacity-75"><?= Auth::getSchool_name() ?></h2>
+					<h2 class="text-center text-warning fw-bold opacity-75"><?= Auth::getBranch_name() ?></h2>
 					<hr>
 					<!-- <h3>Add User</h3> -->
 					<?php if (count($errors) > 0) : ?>
@@ -126,7 +126,7 @@
 									<i class="fa-solid fa-lock text-warning col-3"></i>
 								</div>
 								<div class="col-10">
-									<input class="my-2 form-control border-0 border-bottom border-3" value="<?= get_var('password2') ?>" type="text" name="password2" placeholder="Retype Password">
+									<input class="my-2 form-control border-0 border-bottom border-3" value="<?= get_var('password2') ?>" type="text" name="password2" placeholder="Confirm Password">
 								</div>
 							</div>
 						</div>
@@ -155,7 +155,7 @@
 			</div>
 			<!-- form end -->
 		</div>
-		<div class="col-md-7 border mt-5 py-5 d-flex justify-content-center align-items-center">
+		<div class="col-md-7 mt-5 py-5 d-flex justify-content-center align-items-center">
 			<img src="<?= ROOT ?>/assets/honey.jpg" class="d-block p-4 mx-auto rounded-circle" alt="logo" style="width: 80%;">
 		</div>
 	</div>

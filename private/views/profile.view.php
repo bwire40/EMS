@@ -1,6 +1,6 @@
 <?php $this->view('includes/header') ?>
 <!-- Branches name -->
-<title><?= Auth::getBranches_name() ?></title>
+<title><?= Auth::getBranch_name() ?></title>
 
 <!-- Loader starts-->
 <div class="loader-wrapper">
