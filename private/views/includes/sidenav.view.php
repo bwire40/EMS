@@ -1,6 +1,12 @@
+<style>
+    .active-nav {
+        background-color: orange;
+        color: white !important;
+    }
+</style>
 <header class="main-nav">
     <div class="sidebar-user text-center">
-        <a class="setting-primary" href="<?= ROOT ?>/profile"><i data-feather="settings"></i></a><img class="img-90 rounded-circle" src="https://laravel.pixelstrap.com/viho/assets/images/dashboard/1.png" alt="" />
+        <a class="setting-primary" href="<?= ROOT ?>/profile"><i data-feather="settings"></i></a><img class="img-90 rounded-circle" src="<?= ROOT ?>/assets/avatar1.png" alt="" />
         <div class="badge-bottom"><span class="badge badge-primary"><?= Auth::getRank() ?></span></div>
         <a href="user-profile">
             <h6 class="mt-3 f-14 f-w-600"><?= Auth::getFirstname() ?></h6>
@@ -21,7 +27,7 @@
                         </div>
                     </li>
                     <li class="dropdown">
-                        <a class="nav-link menu-title active" href="javascript:void(0)"><i data-feather="home"></i><span>Dashboard</span></a>
+                        <a class="nav-link menu-title" href="javascript:void(0)"><i data-feather="home"></i><span>Dashboard</span></a>
                         <ul class="nav-submenu menu-content" style="display: block;">
                             <li><a class="nav-link <?= ($this->controller_name() == 'Home') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>">DASHBOARD</a></li>
                             <?php if (Auth::access('super_admin')) : ?>

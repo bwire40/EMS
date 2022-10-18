@@ -1,8 +1,6 @@
 <?php $this->view('includes/header') ?>
 <title>Sign In!</title>
 <div class="container-fluid m-0 p-0">
-
-
 	<div class="row p-4" style="height:100vh;">
 		<div class="col-md-4  py-4 mt-5">
 			<!-- login form -->
