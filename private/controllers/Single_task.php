@@ -19,7 +19,7 @@ class Single_task extends Controller
 		$row = $tasks->first('task_id',$id);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['tasks','tasks'];
+		$crumbs[] = ['Tasks','tasks'];
 
 		if($row){
 			$crumbs[] = [$row->task,''];
@@ -88,7 +88,7 @@ class Single_task extends Controller
 		$row = $tasks->first('task_id',$id);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['tasks','tasks'];
+		$crumbs[] = ['Tasks','tasks'];
 
 		if($row){
 			$crumbs[] = [$row->task,''];

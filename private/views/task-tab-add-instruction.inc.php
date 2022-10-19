@@ -1,14 +1,14 @@
 <?php  
 
-	$quest_type = 'Subjective';
+	$instruction_type = 'Subjective';
 	if(isset($_GET['type']) && $_GET['type'] == "objective"){
-		$quest_type = 'Objective';
+		$instruction_type = 'Objective';
 	}else
 	if(isset($_GET['type']) && $_GET['type'] == "multiple"){
-		$quest_type = 'Multiple Choice';
+		$instruction_type = 'Multiple Choice';
 	}
 ?>
-<center><h5>Add <?=$quest_type?> Question</h5></center>
+<center><h5>Add <?=$instruction_type?> instruction</h5></center>
 
 <form method="post" enctype="multipart/form-data">
 	
@@ -24,8 +24,8 @@
 		</div>
 		<?php endif;?>
 
-	<label>Question:</label>
-	<textarea autofocus class="form-control" name="question" placeholder="Type your question here"><?=get_var('question')?></textarea>
+	<label>Instruction:</label>
+	<textarea autofocus class="form-control" name="instruction" placeholder="Type your instruction here"><?=get_var('instruction')?></textarea>
 	<div class="input-group mb-3 pt-3">
 	  <label class="input-group-text" for="inputGroupFile01">Comment(optional)</label>
 	  <input type="text" name="comment" value="<?=get_var('comment')?>" class="form-control" placeholder="Comment">
@@ -87,11 +87,11 @@
 
 	
 
-	<a href="<?=ROOT?>/single_test/<?=$row->test_id?>">
+	<a href="<?=ROOT?>/single_task/<?=$row->task_id?>">
 		<button type="button" class="btn btn-primary"><i class="fa fa-chevron-left"></i>Back</button>
 	</a>
 
-	<button class="btn btn-danger float-end">Save Question</button>
+	<button class="btn btn-danger float-end">Save instruction</button>
 	<div></div>
 </form>
 

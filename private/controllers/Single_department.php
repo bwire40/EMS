@@ -19,7 +19,7 @@ class Single_department extends Controller
 		$row = $departments->first('department_id',$id);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['departments','departments'];
+		$crumbs[] = ['Departments','departments'];
 
 		if($row){
 			$crumbs[] = [$row->department,''];
@@ -82,7 +82,7 @@ class Single_department extends Controller
 		$row = $departments->first('department_id',$id);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['departments','departments'];
+		$crumbs[] = ['Departments','departments'];
 
 		if($row){
 			$crumbs[] = [$row->department,''];
@@ -258,7 +258,7 @@ class Single_department extends Controller
 		$row = $departments->first('department_id',$id);
 
 		$crumbs[] = ['Dashboard',''];
-		$crumbs[] = ['departments','departments'];
+		$crumbs[] = ['Departments','departments'];
 
 		if($row){
 			$crumbs[] = [$row->department,''];

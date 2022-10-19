@@ -33,12 +33,12 @@
 								<th>Date Created:</th>
 								<td><?= get_date($row->date) ?></td>
 								<td>
-									<a href="<?= ROOT ?>/single_department/<?= $row->class_id ?>?tab=tasks">
-										<button class="btn btn-sm btn-primary"><i class="fa fa-chevron-right"></i>View class</button>
+									<a href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">
+										<button class="btn btn-sm btn-primary"><i class="fa fa-chevron-right"></i>View Department</button>
 									</a>
 
 									<a href="<?= ROOT ?>/single_task/<?= $row->task_id ?>?tab=scores">
-										<button class="btn btn-sm btn-primary"><i class="fa fa-chevron-right"></i>Student scores</button>
+										<button class="btn btn-sm btn-primary"><i class="fa fa-chevron-right"></i>Employee Score</button>
 									</a>
 
 
@@ -56,7 +56,7 @@
 									$btncolor = 'btn-primary';
 									if ($row->disabled) {
 										$btntext = 'Publish';
-										$btncolor = 'btn-danger';
+										$btncolor = 'btn-secondary';
 									}
 									?>
 									<a href="<?= ROOT ?>/single_task/<?= $row->task_id ?>?disable=true">
@@ -64,7 +64,7 @@
 									</a>
 								</td>
 
-								<td colspan="5"><b>task Description:</b><br><?= esc($row->description) ?></td>
+								<td colspan="5"><b>Task Description:</b><br><?= esc($row->description) ?></td>
 							</tr>
 						</table>
 					</div>

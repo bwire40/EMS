@@ -9,7 +9,7 @@
 	  </form>
 
 	  	<div>
-	  		<?php if(Auth::access('lecturer')):?>
+	  		<?php if(Auth::access('supervisor')):?>
 	 
 			<a href="<?=ROOT?>/single_department/employeeadd/<?=$row->department_id?>?select=true">
 				<button class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Add New</button>

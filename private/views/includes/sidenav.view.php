@@ -1,15 +1,15 @@
 <style>
     .active-nav {
-        background-color: orange;
-        color: white !important;
+        background-color: #E4EFE9;
+        color: black !important;
     }
 </style>
 <header class="main-nav">
     <div class="sidebar-user text-center">
         <a class="setting-primary" href="<?= ROOT ?>/profile"><i data-feather="settings"></i></a><img class="img-90 rounded-circle" src="<?= ROOT ?>/assets/avatar1.png" alt="" />
         <div class="badge-bottom"><span class="badge badge-primary"><?= Auth::getRank() ?></span></div>
-        <a href="user-profile">
-            <h6 class="mt-3 f-14 f-w-600"><?= Auth::getFirstname() ?></h6>
+        <a href="<?= ROOT ?>/profile">
+            <h6 class="mt-3 f-14 f-w-600"><?= Auth::getFirstname() ?> <?= Auth::getLastname() ?></h6>
         </a>
         <p class="mb-0 font-roboto"><?= Auth::getBranch_name() ?></p>
     </div>

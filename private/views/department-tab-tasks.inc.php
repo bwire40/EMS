@@ -36,7 +36,7 @@
 			 	<td><?=get_date($row->date)?></td>
 
 			 	<td>
-			 		<?php if(Auth::access('lecturer')):?>
+			 		<?php if(Auth::access('supervisor')):?>
 				 		<a href="<?=ROOT?>/single_department/taskedit/<?=$row->department_id?>/<?=$row->task_id?>?tab=tasks">
 				 			<button class="btn-sm btn btn-info text-white"><i class="fa fa-edit"></i></button>
 				 		</a>

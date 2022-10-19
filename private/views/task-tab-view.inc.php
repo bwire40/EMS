@@ -1,4 +1,10 @@
-<!-- Loader starts-->
+
+<style>
+	.dropdown:hover .dropdown-menu {
+    display: block;
+ }
+</style><!-- Loader starts-->
+
 <div class="loader-wrapper">
 	<div class="theme-loader"></div>
 </div>
@@ -6,14 +12,14 @@
 <?php if($row->disabled):?>
 	<nav class="navbar">
 		<center>
-			<h5>task instructions</h5>
+			<h5>Task instructions</h5>
 			<p><b>Total instructions:</b> <?=$total_instructions?></p>
 		</center>
-	<div class="btn-group">
-	  <button type="button" class="btn btn-danger dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+	<div class="dropdown btn-group">
+	  <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
 	    <i class="fa fa-bars"></i>Add
 	  </button>
-	  <ul class="dropdown-menu  dropdown-menu-end">
+	  <ul class="dropdown-menu rounded dropdown-menu-end">
 	    <li><a class="dropdown-item" href="<?=ROOT?>/single_task/addinstruction/<?=$row->task_id?>?type=multiple">
 	    	Add Multiple choice instruction</a>
 		</li>
@@ -36,7 +42,7 @@
 	<?php foreach($instructions as $instruction): $num--?>
 		<div class="card mb-4 shadow">
 		  <div class="card-header">
-		    <span  class="bg-primary p-1 text-white rounded">instruction #<?=$num?></span> <span class="badge bg-primary float-end p-2"><?=date("F jS, Y H:i:s a",strtotime($instruction->date))?></span>
+		    <span  class="bg-primary p-1 text-white rounded">Instruction #<?=$num?></span> <span class="badge bg-primary float-end p-2"><?=date("F jS, Y H:i:s a",strtotime($instruction->date))?></span>
 		  </div>
 		  <div class="card-body">
 		    <h5 class="card-title"><?=esc($instruction->instruction)?></h5>

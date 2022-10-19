@@ -141,7 +141,7 @@
 
                             break;
 
-                        case 'employees-add':
+                        case 'employee-add':
                             // code...
                             if (Auth::access('supervisor')) {
                                 include(views_path('department-tab-employees-add'));
@@ -150,7 +150,7 @@
                             }
 
                             break;
-                        case 'tasks-add':
+                        case 'task-add':
                             // code...
                             include(views_path('department-tab-tasks-add'));
 
