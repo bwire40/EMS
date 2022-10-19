@@ -38,7 +38,7 @@
 
                             <?php if (Auth::access('admin')) : ?>
                                 <li class="nav-item">
-                                    <a class="nav-link <?= ($this->controller_name() == 'Users') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/users">STAFF</a>
+                                    <a class="nav-link <?= ($this->controller_name() == 'Users') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/users">Staff</a>
                                 </li>
                             <?php endif; ?>
 

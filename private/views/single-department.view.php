@@ -41,17 +41,17 @@
                         <?php if (Auth::access('supervisor')) : ?>
 
                             <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'supervisors' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=supervisors">supervisors</a>
+                                <a class="nav-link <?= $page_tab == 'supervisors' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=supervisors">Supervisors</a>
                             </li>
                         <?php endif; ?>
 
                         <li class="nav-item">
-                            <a class="nav-link <?= $page_tab == 'employees' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=employees">employees</a>
+                            <a class="nav-link <?= $page_tab == 'employees' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=employees">Employees</a>
                         </li>
 
                         <?php if (Auth::access('supervisor')) : ?>
                             <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">tasks</a>
+                                <a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">Tasks</a>
                             </li>
                         <?php endif; ?>
 
@@ -118,7 +118,7 @@
                         case 'employee-add':
                             // code...
                             if (Auth::access('supervisor')) {
-                                include(views_path('department-tab-employees-add.'));
+                                include(views_path('department-tab-employees-add'));
                             } else {
                                 include(views_path('access-denied'));
                             }

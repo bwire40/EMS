@@ -33,7 +33,7 @@
 								<th>Date Created:</th>
 								<td><?= get_date($row->date) ?></td>
 								<td>
-									<a href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">
+									<a href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=departments">
 										<button class="btn btn-sm btn-primary"><i class="fa fa-chevron-right"></i>View Department</button>
 									</a>
 

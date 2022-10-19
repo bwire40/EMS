@@ -2,7 +2,7 @@
 
 <div class="table-responsive container-fluid p-0" >
 	<table class="table table-striped table-hover">
-		<tr><th></th><th>task Name</th><th>Created by</th><th>Active</th><th>Date</th>
+		<tr><th></th><th>Task Name</th><th>Created by</th><th>Active</th><th>Date</th>
 			<th>Taken</th>
 			<th></th>
 		</tr>

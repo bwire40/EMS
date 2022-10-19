@@ -10,7 +10,7 @@
 
 	  	<div>
 
-	  		<?php if(Auth::access('supervisor')):?>
+	  		<?php if(Auth::access('super_admin')||Auth::access('admin')):?>
 		 	
 			<a href="<?=ROOT?>/single_department/supervisoradd/<?=$row->department_id?>?select=true">
 				<button class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Add New</button>

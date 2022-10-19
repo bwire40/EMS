@@ -1,4 +1,4 @@
-<h3>tasks</h3>
+<h3>Tasks</h3>
 <nav class="navbar navbar-light bg-light">
   <form class="form-inline">
     <div class="input-group">

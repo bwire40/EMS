@@ -20,7 +20,7 @@
             <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <h5>departments</h5>
+                <h5>Departments</h5>
                 <nav class="navbar navbar-light bg-light">
                     <form class="form-inline">
                         <div class="input-group">
@@ -30,7 +30,7 @@
                             <input name="find" value="<?= isset($_GET['find']) ? $_GET['find'] : ''; ?>" type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
                         </div>
                     </form>
-                    <?php if (Auth::access('supervisor')) : ?>
+                    <?php if (Auth::access('super_admin')) : ?>
                         <a href="<?= ROOT ?>/departments/add">
                             <button class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Add New</button>
                         </a>

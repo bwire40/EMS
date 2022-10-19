@@ -13,7 +13,7 @@
 			</div>
 		<?php endif;?>
 		
-	<input value="<?=get_var('name')?>" autofocus class="form-control" type="text" name="name" placeholder="employee Name">
+	<input value="<?=get_var('name')?>" autofocus class="form-control" type="text" name="name" placeholder="Employee Name">
 	<br>
 	<a href="<?=ROOT?>/single_department/<?=$row->department_id?>?tab=employees">
 		<button type="button" class="btn btn-danger">Cancel</button>

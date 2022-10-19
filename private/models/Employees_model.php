@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Students Model
+ * Employees Model
  */
 class Employees_model extends Model
 {

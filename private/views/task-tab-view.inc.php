@@ -27,7 +27,7 @@
 	    	Add Objective instruction</a>
 		</li>
 	    <li><hr class="dropdown-divider"></li>
-	    <li><a class="dropdown-item" href="<?=ROOT?>/single_task/addinstruction/<?=$row->task_id?>">
+	    <li><a class="dropdown-item" href="<?=ROOT?>/single_task/addinstruction/<?=$row->task_id?>?type=subjective">
 	    	Add Subjective instruction</a>
 		</li>
 	  </ul>

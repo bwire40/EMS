@@ -1,7 +1,7 @@
 <div class="card-group justify-content-center">
 
 	<table class="table table-striped table-hover">
-		<tr><th></th><th>department Name</th><th>Created by</th><th>Date</th>
+		<tr><th></th><th>Department Name</th><th>Created by</th><th>Date</th>
 			<th>
 				
 			</th>
@@ -19,12 +19,12 @@
 			 	<td><?=$row->department?></td><td><?=$row->user->firstname?> <?=$row->user->lastname?></td><td><?=get_date($row->date)?></td>
 
 			 	<td>
-			 		<?php if(Auth::access('lecturer')):?>
-				 		<a href="<?=ROOT?>/classes/edit/<?=$row->id?>">
+			 		<?php if(Auth::access('super_admin')):?>
+				 		<a href="<?=ROOT?>/departments/edit/<?=$row->id?>">
 				 			<button class="btn-sm btn btn-info text-white"><i class="fa fa-edit"></i></button>
 				 		</a>
 
-				 		<a href="<?=ROOT?>/classes/delete/<?=$row->id?>">
+				 		<a href="<?=ROOT?>/departments/delete/<?=$row->id?>">
 				 			<button class="btn-sm btn btn-danger"><i class="fa fa-trash-alt"></i></button>
 				 		</a>
 				 	<?php endif;?>

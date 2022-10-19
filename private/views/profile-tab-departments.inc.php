@@ -1,4 +1,4 @@
-<center><h4>Departments</h4></center>
+<h4>Departments</h4>
 <nav class="navbar navbar-light bg-light">
   <form class="form-inline">
     <div class="input-group">
@@ -11,6 +11,5 @@
 </nav>
  
 <hr>
-<?php $rows = $employee_departments;?>
 <?php include(views_path('departments'))?>
 

@@ -17,18 +17,18 @@ class Tasks extends Controller
 
 		$tasks = new Tasks_model();
 
-		$branch_id = Auth::getBranch_id();
+		$department_id = Auth::getDepartment_id();
 
 		if(Auth::access('admin')){
 
-			$query = "select * from tasks where branch_id = :branch_id && year(date) = :branch_year order by id desc";
-			$arr['branch_id'] = $branch_id;
+			$query = "select * from tasks where department_id = :department_id && year(date) = :branch_year order by id desc";
+			$arr['department_id'] = $department_id;
 			$arr['branch_year'] = !empty($_SESSION['branch_year']->year) ? $_SESSION['branch_year']->year : date("Y",time());
 
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select * from tasks where branch_id = :branch_id && (test like :find) && year(date) = :branch_year order by id desc";
+	 			$query = "select * from tasks where department_id = :department_id && (task like :find) && year(date) = :branch_year order by id desc";
 	 			$arr['find'] = $find;
 	 		}
 
@@ -49,7 +49,7 @@ class Tasks extends Controller
  			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select * from tasks where $disabled department_id in (select department_id from $mytable where user_id = :user_id && disabled = 0) && test like :find && year(date) = :branch_year order by id desc";
+	 			$query = "select * from tasks where $disabled department_id in (select department_id from $mytable where user_id = :user_id && disabled = 0) && task like :find && year(date) = :branch_year order by id desc";
 	 			$arr['find'] = $find;
 	 		}
 
@@ -62,7 +62,7 @@ class Tasks extends Controller
 
 		$this->view('tasks',[
 			'crumbs'=>$crumbs,
-			'test_rows'=>$data,
+			'task_rows'=>$data,
 			'unsubmitted'=>get_unsubmitted_tasks_row(),
 		]);
 	}

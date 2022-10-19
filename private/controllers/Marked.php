@@ -26,7 +26,7 @@ class Marked extends Controller
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select * from tasks where branch_id = :branch_id && (test like :find) && year(date) = :branch_year order by id desc";
+	 			$query = "select * from tasks where branch_id = :branch_id && (task like :find) && year(date) = :branch_year order by id desc";
 	 			$arr['find'] = $find;
 	 		}
 
@@ -43,7 +43,7 @@ class Marked extends Controller
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
-	 			$query = "select tasks.test, {$mytable}.* from $mytable join tasks on tasks.test_id = {$mytable}.test_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tasks.test like :find && year(tasks.date) = :branch_year";
+	 			$query = "select tasks.task, {$mytable}.* from $mytable join tasks on tasks.task_id = {$mytable}.task_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tasks.task like :find && year(tasks.date) = :branch_year";
 	 			$arr['find'] = $find;
 	 		}
 
@@ -70,19 +70,19 @@ class Marked extends Controller
 		$marked = array();
 		if($data){
 
-			$all_tasks = array_column($data, 'test_id');
+			$all_tasks = array_column($data, 'task_id');
 			$all_tasks_string = "'".implode("','", $all_tasks)."'";
 			
 				// code...
-					$query = "select * from taken_tasks where test_id in ($all_tasks_string) && submitted = 1 && marked = 1 order by id desc";
+					$query = "select * from taken_tasks where task_id in ($all_tasks_string) && submitted = 1 && marked = 1 order by id desc";
 					$marked = $tasks->query($query);
 
 					if(is_array($marked)){
 
 						foreach ($marked as $key => $value) {
 							// code...
-							$test_details = $tasks->first('test_id',$marked[$key]->test_id);
-							$marked[$key]->test_details = $test_details;
+							$task_details = $tasks->first('task_id',$marked[$key]->task_id);
+							$marked[$key]->task_details = $task_details;
 
 						}
 
@@ -95,7 +95,7 @@ class Marked extends Controller
 
 		$this->view('marked',[
 			'crumbs'=>$crumbs,
-			'test_rows'=>$marked
+			'task_rows'=>$marked
 		]);
 
 		
