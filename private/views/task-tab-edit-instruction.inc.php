@@ -53,7 +53,7 @@
 	<?php endif;?>
 
 	<?php if(isset($_GET['type']) && $_GET['type'] == "multiple"):?>
-		<div class="card" style="">
+		<div class="card">
 		  <div class="card-header bg-secondary text-white">
 		    Multiple Choice Answers <button onclick="add_choice()" type="button" class="btn btn-warning btn-sm float-end"><i class="fa fa-plus"></i>Add Choice</button>
 		  </div>
