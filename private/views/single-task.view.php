@@ -78,19 +78,19 @@
 							include(views_path('task-tab-view'));
 							break;
 
-						case 'add-question':
+						case 'add-instruction':
 							// code...
-							include(views_path('task-tab-add-question'));
+							include(views_path('task-tab-add-instruction'));
 							break;
 
-						case 'edit-question':
+						case 'edit-instruction':
 							// code...
-							include(views_path('task-tab-edit-question'));
+							include(views_path('task-tab-edit-instruction'));
 							break;
 
-						case 'delete-question':
+						case 'delete-instruction':
 							// code...
-							include(views_path('task-tab-delete-question'));
+							include(views_path('task-tab-delete-instruction'));
 							break;
 
 						case 'edit':
