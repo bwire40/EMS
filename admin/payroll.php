@@ -60,8 +60,8 @@ $range_from = date('m/d/Y', strtotime('-30 day', strtotime($range_to)));
                       </div>
                       <input type="text" class="form-control pull-right col-sm-8" id="reservation" name="date_range" value="<?php echo (isset($_GET['range'])) ? $_GET['range'] : $range_from . ' - ' . $range_to; ?>">
                     </div>
-                    <button type="button" class="btn btn-success btn-sm btn-flat" id="payroll"><span class="glyphicon glyphicon-print"></span> Payroll</button>
-                    <button type="button" class="btn btn-primary btn-sm btn-flat" id="payslip"><span class="glyphicon glyphicon-print"></span> Payslip</button>
+                    <!-- <button type="button" class="btn btn-success btn-sm btn-flat" id="payroll"><span class="glyphicon glyphicon-print"></span> Payroll</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-flat" id="payslip"><span class="glyphicon glyphicon-print"></span> Payslip</button> -->
                   </form>
                 </div>
               </div>
@@ -93,14 +93,20 @@ $range_from = date('m/d/Y', strtotime('-30 day', strtotime($range_to)));
                       $to = date('Y-m-d', strtotime($ex[1]));
                     }
 
-                    $sql = "SELECT *, SUM(num_hr) AS total_hr, attendance.employee_id AS empid FROM attendance LEFT JOIN employees ON employees.id=attendance.employee_id LEFT JOIN position ON position.id=employees.position_id WHERE date BETWEEN '$from' AND '$to' GROUP BY attendance.employee_id ORDER BY employees.lastname ASC, employees.firstname ASC";
+                    $sql = "SELECT *, SUM(num_hr) AS total_hr, attendance.user_id AS empid 
+                    FROM attendance 
+                      LEFT JOIN users ON users.user_id=attendance.user_id 
+                      LEFT JOIN position ON position.id=users.rank 
+                    WHERE attendance.date BETWEEN '$from' AND '$to' 
+                    GROUP BY attendance.user_id 
+                    ORDER BY users.lastname ASC, users.firstname ASC";
 
                     $query = $conn->query($sql);
                     $total = 0;
                     while ($row = $query->fetch_assoc()) {
                       $empid = $row['empid'];
 
-                      $casql = "SELECT *, SUM(amount) AS cashamount FROM cashadvance WHERE employee_id='$empid' AND date_advance BETWEEN '$from' AND '$to'";
+                      $casql = "SELECT *, SUM(amount) AS cashamount FROM cashadvance WHERE user_id ='$empid' AND date_advance BETWEEN '$from' AND '$to'";
 
                       $caquery = $conn->query($casql);
                       $carow = $caquery->fetch_assoc();
@@ -112,8 +118,8 @@ $range_from = date('m/d/Y', strtotime('-30 day', strtotime($range_to)));
 
                       echo "
                         <tr>
-                          <td>" . $row['lastname'] . ", " . $row['firstname'] . "</td>
-                          <td>" . $row['employee_id'] . "</td>
+                          <td>" . $row['lastname'] . " " . $row['firstname'] . "</td>
+                          <td>" . $row['user_id'] . "</td>
                           <td>" . number_format($gross, 2) . "</td>
                           <td>" . number_format($deduction, 2) . "</td>
                           <td>" . number_format($cashadvance, 2) . "</td>

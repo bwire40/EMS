@@ -29,21 +29,21 @@
                   	<label for="hours" class="col-sm-3 control-label">No. of Hours</label>
 
                   	<div class="col-sm-9">
-                    	<input type="text" class="form-control" id="hours" name="hours">
+                    	<input type="number" class="form-control" id="hours" name="hours">
                   	</div>
                 </div>
                 <div class="form-group">
                   	<label for="mins" class="col-sm-3 control-label">No. of Mins</label>
 
                   	<div class="col-sm-9">
-                    	<input type="text" class="form-control" id="mins" name="mins">
+                    	<input type="number" class="form-control" id="mins" name="mins">
                   	</div>
                 </div>
                  <div class="form-group">
                     <label for="rate" class="col-sm-3 control-label">Rate</label>
 
                     <div class="col-sm-9">
-                      <input type="text" class="form-control" id="rate" name="rate" required>
+                      <input type="number" class="form-control" id="rate" name="rate" required>
                     </div>
                 </div>
           	</div>

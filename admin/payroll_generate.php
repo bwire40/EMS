@@ -4,14 +4,14 @@
 	function generateRow($from, $to, $conn, $deduction){
 		$contents = '';
 	 	
-		$sql = "SELECT *, sum(num_hr) AS total_hr, attendance.employee_id AS empid FROM attendance LEFT JOIN employees ON employees.id=attendance.employee_id LEFT JOIN position ON position.id=employees.position_id WHERE date BETWEEN '$from' AND '$to' GROUP BY attendance.employee_id ORDER BY employees.lastname ASC, employees.firstname ASC";
+		$sql = "SELECT *, sum(num_hr) AS total_hr, attendance.user_id AS empid FROM attendance LEFT JOIN users ON users.id=attendance.users_id LEFT JOIN position ON position.id=users.rank WHERE date BETWEEN '$from' AND '$to' GROUP BY attendance.user_id ORDER BY users.lastname ASC, users.firstname ASC";
 
 		$query = $conn->query($sql);
 		$total = 0;
 		while($row = $query->fetch_assoc()){
 			$empid = $row['empid'];
                       
-	      	$casql = "SELECT *, SUM(amount) AS cashamount FROM cashadvance WHERE employee_id='$empid' AND date_advance BETWEEN '$from' AND '$to'";
+	      	$casql = "SELECT *, SUM(amount) AS cashamount FROM cashadvance WHERE user_id='$empid' AND date_advance BETWEEN '$from' AND '$to'";
 	      
 	      	$caquery = $conn->query($casql);
 	      	$carow = $caquery->fetch_assoc();
@@ -25,7 +25,7 @@
 			$contents .= '
 			<tr>
 				<td>'.$row['lastname'].', '.$row['firstname'].'</td>
-				<td>'.$row['employee_id'].'</td>
+				<td>'.$row['user_id'].'</td>
 				<td align="right">'.number_format($net, 2).'</td>
 			</tr>
 			';

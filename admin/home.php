@@ -58,7 +58,7 @@
           <div class="small-box bg-aqua">
             <div class="inner">
               <?php
-                $sql = "SELECT * FROM employees";
+                $sql = "SELECT * FROM users";
                 $query = $conn->query($sql);
 
                 echo "<h3>".$query->num_rows."</h3>";

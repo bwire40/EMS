@@ -13,7 +13,7 @@
 		}
 		else{
 			$row = $query->fetch_assoc();
-			$user_id = $row['id'];
+			$user_id = $employee;
 			$sql = "INSERT INTO overtime (user_id, date_overtime, hours, rate) VALUES ('$user_id', '$date', '$hours', '$rate')";
 			if($conn->query($sql)){
 				$_SESSION['success'] = 'Overtime added successfully';

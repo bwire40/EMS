@@ -62,7 +62,7 @@
                 </thead>
                 <tbody>
                   <?php
-                    $sql = "SELECT *, overtime.id AS otid, users.user_id AS empid FROM overtime LEFT JOIN users ON users.id=overtime.user_id ORDER BY date_overtime DESC";
+                    $sql = "SELECT *, overtime.id AS otid, users.user_id AS empid FROM overtime LEFT JOIN users ON users.user_id=overtime.user_id ORDER BY date_overtime DESC";
                     $query = $conn->query($sql);
                     while($row = $query->fetch_assoc()){
                       echo "

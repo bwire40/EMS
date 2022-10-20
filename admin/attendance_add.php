@@ -17,7 +17,7 @@
 		}
 		else{
 			$row = $query->fetch_assoc();
-			$emp = $row['id'];
+			$emp = $employee;
 
 			$sql = "SELECT * FROM attendance WHERE user_id = '$emp' AND date = '$date'";
 			$query = $conn->query($sql);
