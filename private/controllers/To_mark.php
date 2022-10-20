@@ -40,15 +40,15 @@ class To_mark extends Controller
 
  		 	$query = "select * from taken_tasks where task_id in (select task_id from tasks where department_id in (SELECT department_id FROM `dept_supervisors` WHERE user_id = :user_id)) && submitted = 1 && marked = 0 && year(date) = :branch_year order by id desc";
   		 	$to_mark = $task->query($query,$arr);
-  		 	
-			/*
+  		
+			
 			if(isset($_GET['find']))
 	 		{
 	 			$find = '%' . $_GET['find'] . '%';
 	 			$query = "select tasks.task, {$mytable}.* from $mytable join tasks on tasks.task_id = {$mytable}.task_id where {$mytable}.user_id = :user_id && {$mytable}.disabled = 0 && tasks.task like :find ";
 	 			$arr['find'] = $find;
 	 		}
-			*/
+			
 			
  			
  		}

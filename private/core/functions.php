@@ -188,7 +188,7 @@ function get_mark($saved_answers,$id)
             // code...
             if($id == $row->instruction_id)
             {
-                return $row->answer_mark;
+                return $row->task_mark;
             }
         }
     }
@@ -196,7 +196,7 @@ function get_mark($saved_answers,$id)
     return '';
 }
 
-function get_answer_mark($saved_answers,$id)
+function get_task_mark($saved_answers,$id)
 {
 
     if(!empty($saved_answers)){
@@ -205,7 +205,7 @@ function get_answer_mark($saved_answers,$id)
             // code...
             if($id == $row->instruction_id)
             {
-                return $row->answer_mark;
+                return $row->task_mark;
             }
         }
     }
@@ -228,9 +228,9 @@ function get_answer_percentage($task_id,$user_id)
 	]);
 
     $total_answer_count = 0;
-    if(!empty($questions))
+    if(!empty($instructions))
     {
-        foreach ($questions as $instruction) {
+        foreach ($instructions as $instruction) {
             // code...
             $answer = get_answer($saved_answers,$instruction->id);
             if(trim($answer) != ""){
@@ -257,16 +257,16 @@ function get_mark_percentage($task_id,$user_id)
 	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();
-	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && task_id = :task_id ";
+	$query = "select instruction_id,answer,task_mark from answers where user_id = :user_id && task_id = :task_id ";
 	$saved_answers = $answers->query($query,[
 		'user_id' => $user_id,
-		'test_id' => $task_id,
+		'task_id' => $task_id,
 	]);
 
     $total_answer_count = 0;
-    if(!empty($questions))
+    if(!empty($instructions))
     {
-        foreach ($questions as $instruction) {
+        foreach ($instructions as $instruction) {
             // code...
             $answer = get_mark($saved_answers,$instruction->id);
             if(trim($answer) > 0){
@@ -293,10 +293,10 @@ function get_score_percentage($task_id,$user_id)
 	$instructions = $instruction->query('select * from tasks_instructions where task_id = :task_id',['task_id'=>$task_id]);
 
 	$answers = new Answers_model();
-	$query = "select question_id,answer,answer_mark from answers where user_id = :user_id && task_id = :task_id ";
+	$query = "select instruction_id,answer,task_mark from answers where user_id = :user_id && task_id = :task_id ";
 	$saved_answers = $answers->query($query,[
 		'user_id' => $user_id,
-		'test_id' => $task_id,
+		'task_id' => $task_id,
 	]);
 
     $total_answer_count = 0;

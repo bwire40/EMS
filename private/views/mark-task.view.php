@@ -42,7 +42,7 @@
 
                             <?php $active = $row->disabled ? "No" : "Yes"; ?>
                             <tr>
-                                <td><b>Class:</b> <?= $row->class->class ?></td>
+                                <td><b>Department:</b> <?= $row->department->department ?></td>
                                 <td colspan="5"><b>task Description:</b><br><?= esc($row->description) ?></td>
                             </tr>
                         </table>

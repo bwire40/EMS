@@ -60,7 +60,7 @@
 	    	<?php  
 
 	    		$myanswer = get_answer($saved_answers,$instruction->id);
-	    		$mymark = get_answer_mark($saved_answers,$instruction->id);
+	    		$mymark = get_task_mark($saved_answers,$instruction->id);
 	    	?>
  
 		<div class="card mb-4 ">

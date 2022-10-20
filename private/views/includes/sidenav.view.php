@@ -40,6 +40,9 @@
                                 <li class="nav-item">
                                     <a class="nav-link <?= ($this->controller_name() == 'Users') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/users">Staff</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link <?= ($this->controller_name() == 'Payroll') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/payroll">Payroll</a>
+                                </li>
                             <?php endif; ?>
 
                             <?php if (Auth::access('reception')) : ?>
@@ -66,7 +69,7 @@
 
                             <?php if (Auth::access('supervisor')) : ?>
                                 <li class="nav-item" style="position: relative;">
-                                    <a class="nav-link <?= ($this->controller_name() == 'To_mark') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/to_mark">TO MARK
+                                    <a class="nav-link <?= ($this->controller_name() == 'To_mark') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/to_mark">To Asess
                                         <?php
                                         $to_mark_count = (new Tasks_model())->get_to_mark_count();
                                         ?>
@@ -77,7 +80,17 @@
                                 </li>
 
                                 <li class="nav-item">
-                                    <a class="nav-link <?= ($this->controller_name() == 'Marked') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/marked">MARKED</a>
+                                    <a class="nav-link <?= ($this->controller_name() == 'Marked') ? ' active-nav ' : '' ?> " href="<?= ROOT ?>/marked">Assessed</a>
+                                </li>
+                            <?php endif; ?>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a class="nav-link menu-title" href="javascript:void(0)"><i class="fa fa-print"></i><span>Printables</span></a>
+                        <ul class="nav-submenu menu-content" style="display: block;">
+                            <?php if (Auth::access('reception')) : ?>
+                                <li class="nav-item">
+                                    <a class="nav-link " href="<?= ROOT2 ?>/payroll.php">payroll</a>
                                 </li>
                             <?php endif; ?>
                         </ul>
