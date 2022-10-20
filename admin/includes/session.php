@@ -6,7 +6,7 @@
 		header('location: index.php');
 	}
 
-	$sql = "SELECT * FROM admin WHERE id = '".$_SESSION['admin']."'";
+	$sql = "SELECT * FROM users WHERE rank = '".$_SESSION['admin']."'";
 	$query = $conn->query($sql);
 	$user = $query->fetch_assoc();
 	

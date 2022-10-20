@@ -16,9 +16,9 @@
 			$sql = "SELECT * FROM attendance WHERE id = '$id'";
 			$query = $conn->query($sql);
 			$row = $query->fetch_assoc();
-			$emp = $row['employee_id'];
+			$emp = $row['user_id'];
 
-			$sql = "SELECT * FROM employees LEFT JOIN schedules ON schedules.id=employees.schedule_id WHERE employees.id = '$emp'";
+			$sql = "SELECT * FROM users LEFT JOIN schedules ON schedules.id=users.schedule_id WHERE users.id = '$emp'";
 			$query = $conn->query($sql);
 			$srow = $query->fetch_assoc();
 

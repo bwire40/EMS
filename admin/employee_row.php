@@ -3,7 +3,7 @@
 
 	if(isset($_POST['id'])){
 		$id = $_POST['id'];
-		$sql = "SELECT *, employees.id as empid FROM employees LEFT JOIN position ON position.id=employees.position_id LEFT JOIN schedules ON schedules.id=employees.schedule_id WHERE employees.id = '$id'";
+		$sql = "SELECT *, users.user_id as empid FROM users LEFT JOIN position ON position.id=users.rank LEFT JOIN schedules ON schedules.id=users.schedule_id WHERE users.user_id = '$id'";
 		$query = $conn->query($sql);
 		$row = $query->fetch_assoc();
 

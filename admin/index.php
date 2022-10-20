@@ -8,7 +8,7 @@
 <body class="hold-transition login-page">
 <div class="login-box">
   	<div class="login-logo">
-  		<b>Admin Login</b>
+  		<b>Verify You Are Admin!</b>
   	</div>
   
   	<div class="login-box-body">
@@ -16,7 +16,7 @@
 
     	<form action="login.php" method="POST">
       		<div class="form-group has-feedback">
-        		<input type="text" class="form-control" name="username" placeholder="input Username" required autofocus>
+        		<input type="text" class="form-control" name="username" placeholder="input username" required autofocus>
         		<span class="glyphicon glyphicon-user form-control-feedback"></span>
       		</div>
           <div class="form-group has-feedback">

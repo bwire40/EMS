@@ -3,7 +3,7 @@
 
 	if(isset($_POST['delete'])){
 		$id = $_POST['id'];
-		$sql = "DELETE FROM employees WHERE id = '$id'";
+		$sql = "DELETE FROM users WHERE id = '$id'";
 		if($conn->query($sql)){
 			$_SESSION['success'] = 'Employee deleted successfully';
 		}

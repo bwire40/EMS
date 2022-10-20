@@ -6,15 +6,15 @@
 		$date = $_POST['date'];
 		$hours = $_POST['hours'] + ($_POST['mins']/60);
 		$rate = $_POST['rate'];
-		$sql = "SELECT * FROM employees WHERE employee_id = '$employee'";
+		$sql = "SELECT * FROM users WHERE user_id = '$employee'";
 		$query = $conn->query($sql);
 		if($query->num_rows < 1){
 			$_SESSION['error'] = 'Employee not found';
 		}
 		else{
 			$row = $query->fetch_assoc();
-			$employee_id = $row['id'];
-			$sql = "INSERT INTO overtime (employee_id, date_overtime, hours, rate) VALUES ('$employee_id', '$date', '$hours', '$rate')";
+			$user_id = $row['id'];
+			$sql = "INSERT INTO overtime (user_id, date_overtime, hours, rate) VALUES ('$user_id', '$date', '$hours', '$rate')";
 			if($conn->query($sql)){
 				$_SESSION['success'] = 'Overtime added successfully';
 			}

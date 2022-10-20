@@ -4,7 +4,7 @@
 	function generateRow($conn){
 		$contents = '';
 		
-		$sql = "SELECT *, employees.id AS empid FROM employees LEFT JOIN schedules ON schedules.id=employees.schedule_id";
+		$sql = "SELECT *, users.id AS empid FROM users LEFT JOIN schedules ON schedules.id=users.schedule_id";
 
 		$query = $conn->query($sql);
 		$total = 0;
@@ -12,7 +12,7 @@
 			$contents .= "
 			<tr>
 				<td>".$row['lastname'].", ".$row['firstname']."</td>
-				<td>".$row['employee_id']."</td>
+				<td>".$row['user_id']."</td>
 				<td>".date('h:i A', strtotime($row['time_in'])).' - '. date('h:i A', strtotime($row['time_out']))."</td>
 			</tr>
 			";

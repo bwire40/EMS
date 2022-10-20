@@ -24,10 +24,10 @@
                   	</div>
                 </div>
                 <div class="form-group">
-                  	<label for="address" class="col-sm-3 control-label">Address</label>
+                  	<label for="email" class="col-sm-3 control-label">email</label>
 
                   	<div class="col-sm-9">
-                      <textarea class="form-control" name="address" id="address"></textarea>
+                      <textarea class="form-control" name="email" id="address"></textarea>
                   	</div>
                 </div>
                 <div class="form-group">
@@ -38,13 +38,6 @@
                         <input type="text" class="form-control" id="datepicker_add" name="birthdate">
                       </div>
                   	</div>
-                </div>
-                <div class="form-group">
-                    <label for="contact" class="col-sm-3 control-label">Contact Info</label>
-
-                    <div class="col-sm-9">
-                      <input type="text" class="form-control" id="contact" name="contact">
-                    </div>
                 </div>
                 <div class="form-group">
                     <label for="gender" class="col-sm-3 control-label">Gender</label>
@@ -94,10 +87,10 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="photo" class="col-sm-3 control-label">Photo</label>
+                    <label for="image" class="col-sm-3 control-label">image</label>
 
                     <div class="col-sm-9">
-                      <input type="file" name="photo" id="photo">
+                      <input type="file" name="image" id="photo">
                     </div>
                 </div>
           	</div>
@@ -137,26 +130,10 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="edit_address" class="col-sm-3 control-label">Address</label>
+                    <label for="edit_email" class="col-sm-3 control-label">email</label>
 
                     <div class="col-sm-9">
-                      <textarea class="form-control" name="address" id="edit_address"></textarea>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="datepicker_edit" class="col-sm-3 control-label">Birthdate</label>
-
-                    <div class="col-sm-9"> 
-                      <div class="date">
-                        <input type="text" class="form-control" id="datepicker_edit" name="birthdate">
-                      </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="edit_contact" class="col-sm-3 control-label">Contact Info</label>
-
-                    <div class="col-sm-9">
-                      <input type="text" class="form-control" id="edit_contact" name="contact">
+                      <input type="email" class="form-control" name="email" id="edit_email"></input>
                     </div>
                 </div>
                 <div class="form-group">
@@ -242,7 +219,7 @@
     </div>
 </div>
 
-<!-- Update Photo -->
+<!-- Update image -->
 <div class="modal fade" id="edit_photo">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -255,10 +232,10 @@
               <form class="form-horizontal" method="POST" action="employee_edit_photo.php" enctype="multipart/form-data">
                 <input type="hidden" class="empid" name="id">
                 <div class="form-group">
-                    <label for="photo" class="col-sm-3 control-label">Photo</label>
+                    <label for="image" class="col-sm-3 control-label">image</label>
 
                     <div class="col-sm-9">
-                      <input type="file" id="photo" name="photo" required>
+                      <input type="file" id="photo" name="image" required>
                     </div>
                 </div>
             </div>

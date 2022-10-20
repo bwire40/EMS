@@ -5,15 +5,15 @@
 		$employee = $_POST['employee'];
 		$amount = $_POST['amount'];
 		
-		$sql = "SELECT * FROM employees WHERE employee_id = '$employee'";
+		$sql = "SELECT * FROM users WHERE user_id = '$employee'";
 		$query = $conn->query($sql);
 		if($query->num_rows < 1){
 			$_SESSION['error'] = 'Employee not found';
 		}
 		else{
 			$row = $query->fetch_assoc();
-			$employee_id = $row['id'];
-			$sql = "INSERT INTO cashadvance (employee_id, date_advance, amount) VALUES ('$employee_id', NOW(), '$amount')";
+			$user_id = $row['user_id'];
+			$sql = "INSERT INTO cashadvance (user_id, date_advance, amount) VALUES ('$user_id', NOW(), '$amount')";
 			if($conn->query($sql)){
 				$_SESSION['success'] = 'Cash Advance added successfully';
 			}

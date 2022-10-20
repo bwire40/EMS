@@ -8,7 +8,7 @@
 		$employee = $_POST['employee'];
 		$status = $_POST['status'];
 
-		$sql = "SELECT * FROM employees WHERE employee_id = '$employee'";
+		$sql = "SELECT * FROM users WHERE user_id = '$employee'";
 		$query = $conn->query($sql);
 
 		if($query->num_rows > 0){
@@ -18,7 +18,7 @@
 			$date_now = date('Y-m-d');
 
 			if($status == 'in'){
-				$sql = "SELECT * FROM attendance WHERE employee_id = '$id' AND date = '$date_now' AND time_in IS NOT NULL";
+				$sql = "SELECT * FROM attendance WHERE user_id = '$id' AND date = '$date_now' AND time_in IS NOT NULL";
 				$query = $conn->query($sql);
 				if($query->num_rows > 0){
 					$output['error'] = true;
@@ -33,7 +33,7 @@
 					$srow = $squery->fetch_assoc();
 					$logstatus = ($lognow > $srow['time_in']) ? 0 : 1;
 					//
-					$sql = "INSERT INTO attendance (employee_id, date, time_in, status) VALUES ('$id', '$date_now', NOW(), '$logstatus')";
+					$sql = "INSERT INTO attendance (user_id, date, time_in, status) VALUES ('$id', '$date_now', NOW(), '$logstatus')";
 					if($conn->query($sql)){
 						$output['message'] = 'Time in: '.$row['firstname'].' '.$row['lastname'];
 					}
@@ -44,7 +44,7 @@
 				}
 			}
 			else{
-				$sql = "SELECT *, attendance.id AS uid FROM attendance LEFT JOIN employees ON employees.id=attendance.employee_id WHERE attendance.employee_id = '$id' AND date = '$date_now'";
+				$sql = "SELECT *, attendance.id AS uid FROM attendance LEFT JOIN users ON users.id=attendance.user_id WHERE attendance.user_id = '$id' AND date = '$date_now'";
 				$query = $conn->query($sql);
 				if($query->num_rows < 1){
 					$output['error'] = true;
@@ -69,7 +69,7 @@
 							$time_in = $urow['time_in'];
 							$time_out = $urow['time_out'];
 
-							$sql = "SELECT * FROM employees LEFT JOIN schedules ON schedules.id=employees.schedule_id WHERE employees.id = '$id'";
+							$sql = "SELECT * FROM users LEFT JOIN schedules ON schedules.id=users.schedule_id WHERE users.id = '$id'";
 							$query = $conn->query($sql);
 							$srow = $query->fetch_assoc();
 
