@@ -4,7 +4,7 @@
         <!-- Sidebar user panel -->
         <div class="user-panel">
             <div class="pull-left image">
-                <img src="<?php echo (!empty($user['image'])) ? '../public' . $user['image'] : '../images/profile.jpg'; ?>"
+                <img src="<?php echo (!empty($user['image'])) ? '../public/' . $user['image'] : '../images/profile.jpg'; ?>"
                     class="img-circle" alt="User Image">
             </div>
             <div class="pull-left info">
@@ -13,7 +13,7 @@
             </div>
         </div>
         <!-- sidebar menu: : style can be found in sidebar.less -->
-        <ul class="sidebar-menu" data-widget="tree">
+        <ul class="sidebar-menu  py-5" data-widget="tree">
             <li class="header">REPORTS</li>
             <li class=""><a href="home.php"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
             <li class="header">MANAGE</li>
