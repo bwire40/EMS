@@ -86,12 +86,14 @@ i {
                 ?>
                 <!-- login end -->
             </div>
+
             <!-- form container end -->
             <div class="col-lg-7 col-md-6 d-flex justify-content-center align-items-center">
                 <img src="../images/back.jpg" class="rounded-5 opacity-25 shadow" alt="BackImg" width="100%" />
             </div>
         </div>
     </div>
+    <?php include 'includes/scripts.php' ?>
 </body>
 
 </html>
