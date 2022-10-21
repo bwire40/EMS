@@ -76,5 +76,3 @@
 	}
 	
 	header('location: attendance.php');
-
-?>
