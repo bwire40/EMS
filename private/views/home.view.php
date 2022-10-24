@@ -22,15 +22,15 @@
         <div class="page-body">
             <!-- Container-fluid starts-->
             <div class="container-fluid dashboard-default-sec">
-                <div class="row border">
+                <div class="row ">
                     <div class="col-xl-12 box-col-12 des-xl-100">
                         <div class="row">
-                            <div class="col-xl-6 border col-md-6 box-col-6 des-xl-50">
+                            <div class="col-xl-6  col-md-6 box-col-6 des-xl-50">
                                 <div class="card profile-greeting">
                                     <!-- card header -->
                                     <div class="card-header">
                                         <div class="header-top">
-                                            <div class="setting-list bg-primary position-unset">
+                                            <div class="setting-list bg position-unset">
                                                 <ul class="list-unstyled setting-option">
                                                     <li>
                                                         <div class="setting-white"><a href="<?= ROOT ?>/profile"><i
@@ -51,11 +51,11 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xl-6 border col-md-6 box-col-6 des-xl-50">
+                            <div class="col-xl-6  col-md-6 box-col-6 des-xl-50">
                                 <div class="card profile-greeting">
                                     <div class="card-header">
                                         <div class="header-top">
-                                            <div class="setting-list bg-primary position-unset">
+                                            <div class="setting-list bg position-unset">
                                                 <ul class="list-unstyled setting-option">
                                                     <li>
                                                         <div class="setting-white"><a href="<?= ROOT ?>/profile"><i
@@ -129,7 +129,7 @@
                         </div>
                     </div>
 
-                    <div class="col-xl-12 border box-col-12 des-xl-100">
+                    <div class="col-xl-12  box-col-12 des-xl-100">
                         <div class="row">
                             <div class="col-xl-6 col-50 box-col-6 des-xl-50">
                                 <div class="card">
@@ -203,21 +203,22 @@
                 </div>
 
                 <!-- dashboard content -->
-                <div class="row border">
+                <div class="row ">
 
                     <?php if (Auth::access('super_admin')) : ?>
-                    <div class="col-xl-4 border col-md-6 box-col-6  des-xl-50">
-                        <div class="card" style="cursor: pointer;">
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
                             <!-- card header -->
-                            <div class="card-header  bg-dark text-warning">
+                            <div class="card-header  bg-light text-secondary">
                                 <h3>Branches</h3>
+                                <hr>
                             </div>
                             <!-- card body -->
-                            <div class="card-body  bg-dark text-warning text-center p-t-0">
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
                                 <h1 style="font-size: 68px;" class="text-center">
                                     <i class="fa fa-graduation-cap"></i>
                                 </h1>
-                                <a href="<?= ROOT ?>/branches"><button class="btn btn-primary bg-primary">View
+                                <a href="<?= ROOT ?>/branches"><button class="btn btn-primary opacity-75 bg">View
                                         Branches</button></a>
                             </div>
                         </div>
@@ -225,30 +226,18 @@
                     <?php endif; ?>
 
                     <?php if (Auth::access('admin')) : ?>
-                    <div class="col-xl-6 border col-md-6 box-col-6 des-xl-50">
-                        <div class="card">
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
                             <!-- card header -->
-                            <div class="card-header">
+                            <div class="card-header  bg-light text-secondary">
                                 <h3>Staff</h3>
-                                <div class="header-top">
-                                    <div class="setting-list bg-primary position-unset">
-                                        <ul class="list-unstyled setting-option">
-                                            <li>
-                                                <div class="setting-white"><a href="<?= ROOT ?>/users"><i
-                                                            class="fa-solid fa-gear"></i></a></i>
-                                                </div>
-                                            </li>
-
-                                        </ul>
-                                    </div>
-                                </div>
                             </div>
                             <!-- card body -->
-                            <div class="card-body text-center p-t-0">
-                                <h1 class="text-center">
-                                    <i class="fa fa-graduation-cap"></i>
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa-solid fa-users"></i>
                                 </h1>
-                                <a href="<?= ROOT ?>/users"><button class="btn btn-light">View
+                                <a href="<?= ROOT ?>/users"><button class="btn btn-primary opacity-75 bg">View
                                         Staff</button></a>
                             </div>
                         </div>
@@ -256,77 +245,109 @@
                     <?php endif; ?>
 
                     <?php if (Auth::access('reception')) : ?>
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/employees">
-                            <div class="card-header">employees</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-user-graduate"></i>
-                            </h1>
-                            <div class="card-footer">View all employees</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Employees</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa fa-graduation-cap"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/employees"><button class="btn btn-primary opacity-75 bg">View
+                                        Employees</button></a>
+                            </div>
+                        </div>
                     </div>
                     <?php endif; ?>
 
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/departments">
-                            <div class="card-header">departments</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-university"></i>
-                            </h1>
-                            <div class="card-footer">View all departments</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Departments</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa-solid fa-building-circle-check"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/departments"><button class="btn btn-primary opacity-75 bg">View
+                                        Departments</button></a>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/tasks">
-                            <div class="card-header">tasks</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-file-signature"></i>
-                            </h1>
-                            <div class="card-footer">View all tasks</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Tasks</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa fa-graduation-cap"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/tasks"><button class="btn btn-primary opacity-75 bg">View
+                                        Tasks</button></a>
+                            </div>
+                        </div>
                     </div>
 
                     <?php if (Auth::access('admin')) : ?>
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/statistics">
-                            <div class="card-header">STATISTICS</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-chart-pie"></i>
-                            </h1>
-                            <div class="card-footer">View student statistics</div>
-                        </a>
-                    </div>
-
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/settings">
-                            <div class="card-header">SETTINGS</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-cogs"></i>
-                            </h1>
-                            <div class="card-footer">View app settings</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Statistics</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/stats"><button class="btn btn-primary opacity-75 bg">Employee
+                                        Stats</button></a>
+                            </div>
+                        </div>
                     </div>
                     <?php endif; ?>
 
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/profile">
-                            <div class="card-header">PROFILE</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-id-card"></i>
-                            </h1>
-                            <div class="card-footer">View your profile</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Profile</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa-solid fa-address-card"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/profile"><button class="btn btn-primary opacity-75 bg">View
+                                        Profile</button></a>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="card col-3 shadow rounded m-4 p-0 border">
-                        <a href="<?= ROOT ?>/logout">
-                            <div class="card-header">LOGOUT</div>
-                            <h1 class="text-center">
-                                <i class="fa fa-sign-out-alt"></i>
-                            </h1>
-                            <div class="card-footer">Logout from the system</div>
-                        </a>
+                    <div class="col-xl-4  col-md-6 box-col-6  des-xl-50">
+                        <div class="card shadow rounded" style="cursor: pointer;">
+                            <!-- card header -->
+                            <div class="card-header  bg-light text-secondary">
+                                <h3>Logout</h3>
+                            </div>
+                            <!-- card body -->
+                            <div class="card-body  bg-light text-secondary text-center p-t-0 p-5">
+                                <h1 style="font-size: 68px;" class="text-center">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                </h1>
+                                <a href="<?= ROOT ?>/logout"><button
+                                        class="btn btn-primary opacity-75 bg">Logout</button></a>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
