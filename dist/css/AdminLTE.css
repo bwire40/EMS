@@ -742,6 +742,9 @@ a:focus {
 .nav-tabs.control-sidebar-tabs > li:first-of-type > a:focus {
   border-left-width: 0;
 }
+.tr{
+  color: #20ac6b99;
+}
 .nav-tabs.control-sidebar-tabs > li > a {
   border-radius: 0;
 }
@@ -1286,7 +1289,7 @@ a:focus {
   border-color: #d2d6de;
 }
 .form-control:focus {
-  border-color: #3c8dbc;
+  border-color: #eed546;
   box-shadow: none;
 }
 .form-control::-moz-placeholder,
@@ -1444,7 +1447,7 @@ a:focus {
 }
 .progress-bar-light-blue,
 .progress-bar-primary {
-  background-color: #3c8dbc;
+  background-color: #d0c746;
 }
 .progress-striped .progress-bar-light-blue,
 .progress-striped .progress-bar-primary {
@@ -1476,7 +1479,7 @@ a:focus {
 }
 .progress-bar-aqua,
 .progress-bar-info {
-  background-color: #00c0ef;
+  background-color: #ece145;
 }
 .progress-striped .progress-bar-aqua,
 .progress-striped .progress-bar-info {

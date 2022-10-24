@@ -1,44 +1,51 @@
-<aside class="main-sidebar">
+<aside class="main-sidebar bg-light p-2 py-5">
+    <!-- Logo -->
+    <a href="index2.html" class="logo py- d-flex justify-content-center">
+        <!-- mini logo for sidebar mini 50x50 pixels -->
+        <img src="../images/logo.png" class="d-block" width="50%" alt="">
+    </a>
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
         <!-- Sidebar user panel -->
-        <div class="user-panel">
-            <div class="pull-left image">
-                <img src="<?php echo (!empty($user['image'])) ? '../public/' . $user['image'] : '../images/profile.jpg'; ?>"
-                    class="img-circle" alt="User Image">
-            </div>
+        <div class="user-panel p text-center" style="height: 90px;">
+
             <div class="pull-left info">
-                <p><?php echo $user['firstname'] . ' ' . $user['lastname']; ?></p>
-                <a><i class="fa fa-circle text-success"></i> Online</a>
+                <p class="text-primary"><?php echo ucfirst($user['firstname']) . ' ' . ucfirst($user['lastname']); ?>
+                </p>
+                <a class="text-dark fw-bold"><i class="fa fa-circle text-success"></i> Online</a>
             </div>
         </div>
         <!-- sidebar menu: : style can be found in sidebar.less -->
         <ul class="sidebar-menu  py-5" data-widget="tree">
-            <li class="header">REPORTS</li>
-            <li class=""><a href="home.php"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
-            <li class="header">MANAGE</li>
+            <li style="background-color: #377D71;" class="header rounded fw-bold text-light">REPORTS</li>
+            <li class="rounded"><a href="home.php"><i class="fa fa-dashboard text-warning"></i>
+                    <span class="text-secondary">Dashboard</span></a></li>
+            <li style="background-color: #377D71;" class="header rounded fw-bold text-light">MANAGE</li>
 
-            <li><a href="attendance.php"><i class="fa fa-calendar"></i> <span>Attendance</span></a></li>
+            <li><a href="attendance.php"><i class="fa fa-calendar text-warning"></i> <span>Attendance</span></a></li>
             <li class="treeview">
                 <a href="#">
-                    <i class="fa fa-users"></i>
-                    <span>Employees</span>
+                    <i class="fa fa-users text-warning"></i>
+                    <span class="text-secondary">Employees</span>
                     <span class="pull-right-container">
-                        <i class="fa fa-angle-left pull-right"></i>
+                        <i class="fa fa-angle-left pull-right text-warning"></i>
                     </span>
                 </a>
-                <ul class="treeview-menu">
-                    <li><a href="employee.php"><i class="fa fa-circle-o"></i> Employee List</a></li>
-                    <li><a href="overtime.php"><i class="fa fa-circle-o"></i> Overtime</a></li>
-                    <li><a href="cashadvance.php"><i class="fa fa-circle-o"></i> Cash Advance</a></li>
-                    <li><a href="schedule.php"><i class="fa fa-circle-o"></i> Schedules</a></li>
+                <ul class="treeview-menu bg-light">
+                    <li><a href="employee.php"><i class="fa fa-circle-o text-warning"></i>
+                            Employee List</a>
+                    </li>
+                    <li><a href="overtime.php"><i class="fa fa-circle-o text-warning"></i> Overtime</a></li>
+                    <li><a href="cashadvance.php"><i class="fa fa-circle-o text-warning"></i> Cash Advance</a></li>
+                    <li><a href="schedule.php"><i class="fa fa-circle-o text-warning"></i> Schedules</a></li>
                 </ul>
             </li>
-            <li><a href="deduction.php"><i class="fa fa-file-text"></i> Deductions</a></li>
-            <li><a href="position.php"><i class="fa fa-suitcase"></i> Positions</a></li>
-            <li class="header">PRINTABLES</li>
-            <li><a href="payroll.php"><i class="fa fa-files-o"></i> <span>Payroll</span></a></li>
-            <li><a href="schedule_employee.php"><i class="fa fa-clock-o"></i> <span>Schedule</span></a></li>
+            <li><a href="deduction.php"><i class="fa fa-file-text text-warning"></i> Deductions</a></li>
+            <li><a href="position.php"><i class="fa fa-suitcase text-warning"></i> Positions</a></li>
+            <li style="background-color: #377D71;" class="header rounded fw-bold text-light">PRINTABLES</li>
+            <li><a href="payroll.php"><i class="fa fa-files-o text-warning"></i> <span>Payroll</span></a></li>
+            <li><a href="schedule_employee.php"><i class="fa fa-clock-o text-warning"></i> <span>Schedule</span></a>
+            </li>
         </ul>
     </section>
     <!-- /.sidebar -->

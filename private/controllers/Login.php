@@ -5,37 +5,32 @@
  */
 class Login extends Controller
 {
-	
+
 	function index()
 	{
 		// code...
 		$errors = array();
 
-		if(count($_POST) > 0)
- 		{
+		if (count($_POST) > 0) {
 
- 			$user = new User();
- 			if($row = $user->where('email',$_POST['email']))
- 			{
- 				$row = $row[0];
- 				if(password_verify($_POST['password'], $row->password))
- 				{
- 					$branch = new Branch();
- 					$branch_row = $branch->first('branch_id',$row->branch_id);
- 					$row->branch_name = $branch_row->branch;
- 					
- 					Auth::authenticate($row);
- 					$this->redirect('/home');	
- 				}
-  			
- 			}
-  			
-  			$errors['email'] = "Wrong email or password";
+			$user = new User();
+			if ($row = $user->where('email', $_POST['email'])) {
+				$row = $row[0];
+				if (password_verify($_POST['password'], $row->password)) {
+					$branch = new Branch();
+					$branch_row = $branch->first('branch_id', $row->branch_id);
+					$row->branch_name = $branch_row->branch;
 
- 		}
+					Auth::authenticate($row);
+					$this->redirect('/home');
+				}
+			}
 
-		$this->view('login',[
-			'errors'=>$errors,
+			$errors['email'] = "Wrong email or password";
+		}
+
+		$this->view('login', [
+			'errors' => $errors,
 		]);
 	}
 }

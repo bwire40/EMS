@@ -1,39 +1,37 @@
 <header class="main-header">
-    <!-- Logo -->
-    <a href="index2.html" class="logo">
-        <!-- mini logo for sidebar mini 50x50 pixels -->
-        <span class="logo-mini"><b>T</b>IT</span>
-        <!-- logo for regular state and mobile devices -->
-        <span class="logo-lg"><b>The WonderBee</b></span>
-    </a>
-    <!-- Header Navbar: style can be found in header.less -->
-    <nav class="navbar navbar-static-top">
-        <!-- Sidebar toggle button-->
-        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-            <span class="sr-only">Toggle navigation</span>
-        </a>
 
-        <div class="navbar-custom-menu">
+
+    <!-- Header Navbar: style can be found in header.less -->
+    <nav class="row navbar navbar-static-top bg-light">
+        <!-- Sidebar toggle button-->
+        <div class="col">
+            <a href="#" class="bg-light sidebar-toggle" style="color: #377D71;" data-toggle="push-menu" role="button">
+                <span class="sr-only">Toggle navigation</span>
+            </a>
+        </div>
+
+        <div class="col bg-light navbar-custom-menu d-flex align-items-end justify-content-end">
             <ul class="nav navbar-nav">
                 <!-- User Account: style can be found in dropdown.less -->
                 <li class="dropdown user user-menu">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <a href="#" class="dropdown-toggle bg-light text-dark fw-bold" data-toggle="dropdown">
                         <img src="<?php echo (!empty($user['image'])) ? '../public/' . $user['image'] : '../images/profile.jpg'; ?>"
                             class="user-image" alt="User Image">
-                        <span class="hidden-xs"><?php echo $user['firstname'] . ' ' . $user['lastname']; ?></span>
+                        <span
+                            class="hidden-xs"><?php echo ucfirst($user['firstname']) . ' ' . ucfirst($user['lastname']); ?></span>
                     </a>
-                    <ul class="dropdown-menu">
+                    <ul class=" dropdown-menu">
                         <!-- User image -->
-                        <li class="user-header">
+                        <li class="user-header bg-light">
                             <img src="<?php echo (!empty($user['image'])) ? '../public/' . $user['image'] : '../images/profile.jpg'; ?>"
                                 class="img-circle" alt="User Image">
 
-                            <p>
-                                <?php echo $user['firstname'] . ' ' . $user['lastname']; ?>
+                            <p class="text-primary fw-bold"">
+                                <?php echo ucfirst($user['firstname']) . ' ' . ucfirst($user['lastname']); ?>
                                 <small>Member since <?php echo date('M. Y', strtotime($user['date'])); ?></small>
                             </p>
                         </li>
-                        <li class="user-footer">
+                        <li class=" user-footer">
                             <div class="pull-left">
                                 <a href="#profile" data-toggle="modal" class="btn btn-default btn-flat"
                                     id="admin_profile">Update</a>
