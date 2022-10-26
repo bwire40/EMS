@@ -17,7 +17,7 @@
 		<?php $this->view('includes/sidenav') ?>
 		<!-- Page Sidebar Ends-->
 		<div class="page-body">
-			<div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
+			<div class="container-fluid p-2" style="max-width: 1000px;">
 				<?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
 				<?php if ($row) : ?>

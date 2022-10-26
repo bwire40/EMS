@@ -4,7 +4,7 @@
 
 <!-- Loader starts-->
 <div class="loader-wrapper">
-	<div class="theme-loader"></div>
+    <div class="theme-loader"></div>
 </div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
@@ -17,7 +17,7 @@
         <?php $this->view('includes/sidenav') ?>
         <!-- Page Sidebar Ends-->
         <div class="page-body">
-            <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
+            <div class="container-fluid p-2" style="max-width: 1000px;">
                 <center>
                     <h4>Edit Profile</h4>
                 </center>

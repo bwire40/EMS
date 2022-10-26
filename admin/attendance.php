@@ -67,7 +67,7 @@
                                         $sql = "SELECT *, users.user_id AS empid, attendance.id AS attid FROM attendance LEFT JOIN users ON users.user_id=attendance.user_id ORDER BY attendance.date DESC, attendance.time_in DESC";
                                         $query = $conn->query($sql);
                                         while ($row = $query->fetch_assoc()) {
-                                            $status = ($row['status']) ? '<span class="label label-warning pull-right">ontime</span>' : '<span class="label label-danger pull-right">late</span>';
+                                            $status = ($row['status']) ? '<span class="label label-success pull-right">ontime</span>' : '<span class="label label-danger pull-right">late</span>';
                                             echo "
                         <tr>
                           <td class='hidden'></td>

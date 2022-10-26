@@ -4,7 +4,7 @@
 
 <!-- Loader starts-->
 <div class="loader-wrapper">
-	<div class="theme-loader"></div>
+    <div class="theme-loader"></div>
 </div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
@@ -17,17 +17,20 @@
         <?php $this->view('includes/sidenav') ?>
         <!-- Page Sidebar Ends-->
         <div class="page-body">
-            <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
+            <div class="container-fluid p-2" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
-                <h5>Marked tasks</h5>
+                <h5>Assessed tasks</h5>
                 <nav class="navbar navbar-light bg-light">
                     <form class="form-inline">
                         <div class="input-group">
                             <div class="input-group-prepend">
-                                <button class="input-group-text" id="basic-addon1"><i class="fa fa-search"></i>&nbsp</button>
+                                <button class="input-group-text" id="basic-addon1"><i
+                                        class="fa fa-search"></i>&nbsp</button>
                             </div>
-                            <input name="find" value="<?= isset($_GET['find']) ? $_GET['find'] : ''; ?>" type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
+                            <input name="find" value="<?= isset($_GET['find']) ? $_GET['find'] : ''; ?>" type="text"
+                                class="form-control" placeholder="Search" aria-label="Search"
+                                aria-describedby="basic-addon1">
                         </div>
                     </form>
 

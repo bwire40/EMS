@@ -1,6 +1,6 @@
 <aside class="main-sidebar bg-light p-2 py-5">
     <!-- Logo -->
-    <a href="index2.html" class="logo py- d-flex justify-content-center">
+    <a href="home.php" class="logo py- d-flex justify-content-center">
         <!-- mini logo for sidebar mini 50x50 pixels -->
         <img src="../images/logo.png" class="d-block" width="50%" alt="">
     </a>
@@ -10,7 +10,8 @@
         <div class="user-panel p text-center" style="height: 90px;">
 
             <div class="pull-left info">
-                <p class="text-primary"><?php echo ucfirst($user['firstname']) . ' ' . ucfirst($user['lastname']); ?>
+                <p class="text-primary">
+                    <?php echo ucfirst($user['firstname']) . ' ' . ucfirst($user['lastname']); ?>
                 </p>
                 <a class="text-dark fw-bold"><i class="fa fa-circle text-success"></i> Online</a>
             </div>

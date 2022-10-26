@@ -23,27 +23,27 @@
             <!-- Main content -->
             <section class="content">
                 <?php
-        if (isset($_SESSION['error'])) {
-          echo "
+                if (isset($_SESSION['error'])) {
+                    echo "
             <div class='alert alert-danger alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
               <h4><i class='icon fa fa-warning'></i> Error!</h4>
               " . $_SESSION['error'] . "
             </div>
           ";
-          unset($_SESSION['error']);
-        }
-        if (isset($_SESSION['success'])) {
-          echo "
+                    unset($_SESSION['error']);
+                }
+                if (isset($_SESSION['success'])) {
+                    echo "
             <div class='alert alert-success alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
               <h4><i class='icon fa fa-check'></i> Success!</h4>
               " . $_SESSION['success'] . "
             </div>
           ";
-          unset($_SESSION['success']);
-        }
-        ?>
+                    unset($_SESSION['success']);
+                }
+                ?>
                 <div class="row">
                     <div class="col-xs-12">
                         <div class="box">
@@ -64,24 +64,24 @@
                                     </thead>
                                     <tbody>
                                         <?php
-                    $sql = "SELECT *, cashadvance.id AS caid, users.user_id AS empid FROM cashadvance LEFT JOIN users ON users.user_id=cashadvance.user_id ORDER BY date_advance DESC";
-                    $query = $conn->query($sql);
-                    while ($row = $query->fetch_assoc()) {
-                      echo "
+                                        $sql = "SELECT *, cashadvance.id AS caid, users.user_id AS empid FROM cashadvance LEFT JOIN users ON users.user_id=cashadvance.user_id ORDER BY date_advance DESC";
+                                        $query = $conn->query($sql);
+                                        while ($row = $query->fetch_assoc()) {
+                                            echo "
                         <tr>
                           <td class='hidden'></td>
                           <td>" . date('M d, Y', strtotime($row['date_advance'])) . "</td>
                           <td>" . $row['empid'] . "</td>
                           <td>" . $row['firstname'] . ' ' . $row['lastname'] . "</td>
-                          <td>" . number_format($row['amount'], 2) . "</td>
+                          <td>" . "$"  . number_format($row['amount'], 2) . "</td>
                           <td>
                             <button class='btn btn-success btn-sm edit btn-flat' data-id='" . $row['caid'] . "'><i class='fa fa-edit'></i> Edit</button>
                             <button class='btn btn-danger btn-sm delete btn-flat' data-id='" . $row['caid'] . "'><i class='fa fa-trash'></i> Delete</button>
                           </td>
                         </tr>
                       ";
-                    }
-                    ?>
+                                        }
+                                        ?>
                                     </tbody>
                                 </table>
                             </div>

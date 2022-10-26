@@ -4,7 +4,7 @@
 
 <!-- Loader starts-->
 <div class="loader-wrapper">
-	<div class="theme-loader"></div>
+    <div class="theme-loader"></div>
 </div>
 <!-- Loader ends-->
 <!-- page-wrapper Start-->
@@ -17,49 +17,52 @@
         <?php $this->view('includes/sidenav') ?>
         <!-- Page Sidebar Ends-->
         <div class="page-body">
-            <div class="container-fluid p-4 shadow mx-auto" style="max-width: 1000px;">
+            <div class="container-fluid p-2" style="max-width: 1000px;">
                 <?php $this->view('includes/crumbs', ['crumbs' => $crumbs]) ?>
 
                 <?php if ($row) : ?>
 
-                    <div class="row">
-                        <center>
-                            <h4><?= esc(ucwords($row->department)) ?></h4>
-                        </center>
-                        <table class="table table-hover table-striped table-bordered">
-                            <tr>
-                                <th>Created by:</th>
-                                <td><?= esc($row->user->firstname) ?> <?= esc($row->user->lastname) ?></td>
-                                <th>Date Created:</th>
-                                <td><?= get_date($row->date) ?></td>
-                            </tr>
+                <div class="row">
+                    <center>
+                        <h4><?= esc(ucwords($row->department)) ?></h4>
+                    </center>
+                    <table class="table table-hover table-striped table-bordered">
+                        <tr>
+                            <th>Created by:</th>
+                            <td><?= esc($row->user->firstname) ?> <?= esc($row->user->lastname) ?></td>
+                            <th>Date Created:</th>
+                            <td><?= get_date($row->date) ?></td>
+                        </tr>
 
-                        </table>
-                    </div>
+                    </table>
+                </div>
 
-                    <ul class="nav nav-tabs">
-                        <?php if (Auth::access('supervisor')) : ?>
+                <ul class="nav nav-tabs">
+                    <?php if (Auth::access('supervisor')) : ?>
 
-                            <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'supervisors' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=supervisors">Supervisors</a>
-                            </li>
-                        <?php endif; ?>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $page_tab == 'supervisors' ? 'active' : ''; ?> "
+                            href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=supervisors">Supervisors</a>
+                    </li>
+                    <?php endif; ?>
 
-                        <li class="nav-item">
-                            <a class="nav-link <?= $page_tab == 'employees' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=employees">Employees</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $page_tab == 'employees' ? 'active' : ''; ?> "
+                            href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=employees">Employees</a>
+                    </li>
 
-                        <?php if (Auth::access('supervisor')) : ?>
-                            <li class="nav-item">
-                                <a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?> " href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">Tasks</a>
-                            </li>
-                        <?php endif; ?>
+                    <?php if (Auth::access('supervisor')) : ?>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $page_tab == 'tasks' ? 'active' : ''; ?> "
+                            href="<?= ROOT ?>/single_department/<?= $row->department_id ?>?tab=tasks">Tasks</a>
+                    </li>
+                    <?php endif; ?>
 
-                    </ul>
+                </ul>
 
 
 
-                    <?php
+                <?php
 
                     switch ($page_tab) {
                         case 'supervisors':
@@ -165,9 +168,9 @@
                     ?>
 
                 <?php else : ?>
-                    <center>
-                        <h4>That department was not found!</h4>
-                    </center>
+                <center>
+                    <h4>That department was not found!</h4>
+                </center>
                 <?php endif; ?>
 
             </div>

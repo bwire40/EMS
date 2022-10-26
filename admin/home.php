@@ -19,11 +19,12 @@ if (isset($_GET['year'])) {
         <div class="content-wrapper">
             <!-- Content Header (Page header) -->
             <section class="content-header">
-                <h1>
+                <h1 class="text-primary fw-bold mx-auto" style="font-size: 50px;">
                     Dashboard
                 </h1>
+                <hr class="border border-dark">
                 <ol class="breadcrumb">
-                    <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+                    <li><a href="http://localhost/EMS/admin/home.php"><i class="fa fa-dashboard"></i> Home</a></li>
                     <li class="active">Dashboard</li>
                 </ol>
             </section>
@@ -53,7 +54,7 @@ if (isset($_GET['year'])) {
                 }
                 ?>
                 <!-- Small boxes (Stat box) -->
-                <div class="row">
+                <div class="row bg-light mx-auto py-5">
                     <div class="col-lg-3 col-xs-6">
                         <!-- small box -->
                         <div class="small-box bg-aqua">
@@ -148,7 +149,7 @@ if (isset($_GET['year'])) {
                 </div>
                 <!-- /.row -->
                 <div class="row">
-                    <div class="col-xs-12">
+                    <div class="col-xs-12 mx-auto">
                         <div class="box">
                             <div class="box-header with-border">
                                 <h3 class="box-title">Monthly Attendance Report</h3>
