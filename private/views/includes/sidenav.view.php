@@ -99,6 +99,9 @@
                         <a class="nav-link menu-title" href="javascript:void(0)"><i
                                 class="fa fa-book"></i><span>Manage</span></a>
                         <ul class="nav-submenu menu-content" style="display: block;">
+                            <li class="nav-item">
+                                <a class="nav-link " href="<?= ROOT ?>/leaves">Leave </a>
+                            </li>
                             <?php if (Auth::access('reception')) : ?>
                             <li class="nav-item">
                                 <a class="nav-link " href="<?= ROOT2 ?>/payroll.php">Payroll</a>
@@ -107,6 +110,11 @@
                             <?php if (Auth::access('admin')) : ?>
                             <li class="nav-item">
                                 <a class="nav-link " href="<?= ROOT2 ?>/attendance.php">Attendance </a>
+                            </li>
+                            <?php endif; ?>
+                            <?php if (!Auth::access('admin')) : ?>
+                            <li class="nav-item">
+                                <a class="nav-link " href="<?= ROOT2 ?>/payroll.php">CashAdvance</a>
                             </li>
                             <?php endif; ?>
 
