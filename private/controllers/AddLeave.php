@@ -36,7 +36,7 @@ class AddLeave extends Controller
 			}
 		}
 
-		if (Auth::access('reception')) {
+		if (Auth::access('employee')) {
 			$this->view('addLeave', [
 				'errors' => $errors,
 				'mode' => $mode,

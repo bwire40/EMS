@@ -100,7 +100,7 @@
                                 class="fa fa-book"></i><span>Manage</span></a>
                         <ul class="nav-submenu menu-content" style="display: block;">
                             <li class="nav-item">
-                                <a class="nav-link " href="<?= ROOT ?>/leaves">Leave </a>
+                                <a class="nav-link " href="<?= ROOT ?>/leaves">Leaves </a>
                             </li>
                             <?php if (Auth::access('reception')) : ?>
                             <li class="nav-item">

@@ -34,7 +34,7 @@ class Leaves extends Controller
 		$crumbs[] = ['Dashboard', ''];
 		$crumbs[] = ['Leaves', 'Leaves'];
 
-		if (Auth::access('reception')) {
+		if (Auth::access('employee')) {
 			$this->view('leaves', [
 				'rows' => $data,
 				'crumbs' => $crumbs,
