@@ -24,6 +24,7 @@
             <li style="background-color: #377D71;" class="header rounded fw-bold text-light">MANAGE</li>
 
             <li><a href="attendance.php"><i class="fa fa-calendar text-warning"></i> <span>Attendance</span></a></li>
+            <li><a href="leave.php"><i class="fa-solid fa-door-open text-warning"></i> <span>Leave</span></a></li>
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-users text-warning"></i>

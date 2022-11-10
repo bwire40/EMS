@@ -19,7 +19,7 @@ class AddLeave extends Controller
 
 				$_POST['date'] = date("Y-m-d H:i:s");
 
-				if (Auth::access('reception')) {
+				if (Auth::access('employee')) {
 
 					if ($_POST['rank'] == 'super_admin' && $_SESSION['USER']->rank != 'super_admin') {
 						$_POST['rank'] = 'admin';

@@ -32,11 +32,11 @@
                                     <h5>Name</h5>
                                 </div>
                                 <div class="col-4">
-                                    <input class="my-2 border-3 form-control" value="<?= get_var('firstname') ?>"
+                                    <input class="my-2 border-3 form-control" value="<?= get_var('fname') ?>"
                                         type="text" name="fname" placeholder="Firstname">
                                 </div>
                                 <div class="col-4">
-                                    <input class="my-2 border-3 form-control" value="<?= get_var('lastname') ?>"
+                                    <input class="my-2 border-3 form-control" value="<?= get_var('lname') ?>"
                                         type="text" name="lname" placeholder="Lastname">
                                 </div>
                             </div>
@@ -49,8 +49,8 @@
                                     <h5>Employee Id</h5>
                                 </div>
                                 <div class="col-8">
-                                    <input class="my-2 border-3 form-control" value="<?= get_var('user id') ?>"
-                                        type="text" name="userid" placeholder="Employee Id">
+                                    <input class="my-2 border-3 form-control" value="<?= get_var('user_id') ?>"
+                                        type="text" name="user_id" placeholder="Employee Id">
                                 </div>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                                 </div>
                                 <div class="col-8">
                                     <input class="my-2 form-control border-3" value="<?= get_var('phone') ?>"
-                                        type="number" name="phone" placeholder="Phone">
+                                        type="text" name="phone" placeholder="e.g, +254...">
                                 </div>
                             </div>
                         </div>
@@ -157,7 +157,7 @@
                                         </option>
                                         <option <?= get_select('leave_type', 'quitting') ?> value="quitting">Quitting
                                         </option>
-                                        <option <?= get_select('leave_type', 'sick') ?> value="sick">Quitting</option>
+                                        <option <?= get_select('leave_type', 'sick') ?> value="sick">Sick</option>
                                         <option <?= get_select('leave_type', 'other') ?> value="other">Other</option>
                                     </select>
                                 </div>

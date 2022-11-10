@@ -1,7 +1,7 @@
 <?php
 
 /**
- * employees controller
+ * Leave controller
  */
 class Leaves extends Controller
 {
@@ -25,7 +25,7 @@ class Leaves extends Controller
 
 		if (isset($_GET['find'])) {
 			$find = '%' . $_GET['find'] . '%';
-			$query = "select * from leaves where branch_id = :branch_id && rank in ('employee') && (firstname like :find || lastname like :find) order by id desc limit $limit offset $offset";
+			$query = "select * from leaves where branch_id = :branch_id && rank in ('employee') && (fname like :find || lname like :find) order by id desc limit $limit offset $offset";
 			$arr['find'] = $find;
 		}
 

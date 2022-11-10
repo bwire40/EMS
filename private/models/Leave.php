@@ -7,6 +7,8 @@ class Leave extends Model
 {
 
     protected $allowedColumns = [
+        'fname',
+        'lname',
         'user_id',
         'leave_type',
         'email',
@@ -16,6 +18,7 @@ class Leave extends Model
         'end_date',
         'branch_id',
         'details',
+        'status'
     ];
 
     protected $beforeInsert = [
@@ -28,6 +31,14 @@ class Leave extends Model
     {
         $this->errors = array();
 
+        //check for firstname
+        if (empty($DATA['fname']) || !preg_match('/^[a-zA-Z]+$/', $DATA['fname'])) {
+            $this->errors['fname'] = "Only letters allowed in firstname";
+        }
+        //check for firstname
+        if (empty($DATA['lname']) || !preg_match('/^[a-zA-Z]+$/', $DATA['lname'])) {
+            $this->errors['lname'] = "Only letters allowed in lastname";
+        }
         //check for user id
         if (empty($DATA['user_id']) || !preg_match('/^[a-zA-Z.]+$/', $DATA['user_id'])) {
             $this->errors['user_id'] = "Only letters and . character allowed in Employee Id";

@@ -112,7 +112,7 @@
                                 <a class="nav-link " href="<?= ROOT2 ?>/attendance.php">Attendance </a>
                             </li>
                             <?php endif; ?>
-                            <?php if (!Auth::access('admin')) : ?>
+                            <?php if (Auth::access('admin')) : ?>
                             <li class="nav-item">
                                 <a class="nav-link " href="<?= ROOT2 ?>/payroll.php">CashAdvance</a>
                             </li>
