@@ -33,7 +33,7 @@
                                 aria-describedby="basic-addon1">
                         </div>
                     </form>
-                    <?php if (Auth::access('super_admin') || Auth::access('admin') || Auth::access('supervisor')) : ?>
+                    <?php if (Auth::access('super_admin') || Auth::access('admin')) : ?>
                     <a href="<?= ROOT ?>/departments/add">
                         <button class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Add New</button>
                     </a>

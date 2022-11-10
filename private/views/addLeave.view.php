@@ -76,14 +76,13 @@
                                     <h5>Rank</h5>
                                 </div>
                                 <div class="col-8">
-                                    <?php if ($mode == 'employees') : ?>
+                                    <?php if (Auth::access('employee')) : ?>
                                     <select class="my-2 border-3 form-control" name="rank" id="emp">
                                         <option value="employee">Employee</option>
                                     </select>
                                     <?php else : ?>
                                     <select class="my-2 border-3 form-control" name="rank">
                                         <option <?= get_select('rank', '') ?> value="">--Select a Rank--</option>
-                                        <option <?= get_select('rank', 'employee') ?> value="employee">employee</option>
                                         <option <?= get_select('rank', 'reception') ?> value="reception">Reception
                                         </option>
                                         <option <?= get_select('rank', 'supervisor') ?> value="supervisor">supervisor

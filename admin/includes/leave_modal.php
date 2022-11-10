@@ -8,15 +8,27 @@
                 <h4 class="modal-title"><b><span id="employee_name"></span></b></h4>
             </div>
             <div class="modal-body">
-                <form class="form-horizontal" method="POST" action="attendance_edit.php">
+                <form class="form-horizontal" method="POST" action="leave_edit.php">
                     <input type="hidden" id="attid" name="id">
                     <div class="form-group">
-                        <label for="datepicker_edit" class="col-sm-3 control-label">Date</label>
+                        <label for="fname" class="col-sm-3 control-label">FirstName</label>
 
                         <div class="col-sm-9">
-                            <div class="date">
-                                <input type="text" class="form-control" id="datepicker_edit" name="edit_date">
-                            </div>
+                            <input type="text" class="form-control" id="fname" name="fname">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname" class="col-sm-3 control-label">LastName</label>
+
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="lname" name="lname">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ltype" class="col-sm-3 control-label">Leave Type</label>
+
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="fname" name="fname">
                         </div>
                     </div>
                     <div class="form-group">
@@ -61,7 +73,7 @@
                 <h4 class="modal-title"><b><span id="attendance_date"></span></b></h4>
             </div>
             <div class="modal-body">
-                <form class="form-horizontal" method="POST" action="attendance_delete.php">
+                <form class="form-horizontal" method="POST" action="leave_delete.php">
                     <input type="hidden" id="del_attid" name="id">
                     <div class="text-center">
                         <p>DELETE ATTENDANCE</p>

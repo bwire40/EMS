@@ -67,7 +67,8 @@
                                         $sql = "SELECT * FROM leaves";
                                         $query = $conn->query($sql);
                                         while ($row = $query->fetch_assoc()) {
-                                            $status = ($row['status']) ? '<span class="label label-success pull-right">Approved</span>' : '<span class="label label-danger pull-right">Unapproved</span>';
+                                            $status = ($row['status'] == 'Approved') ? '<span class="label label-success pull-right">Approved</span>' :
+                                                '<span class="label label-danger pull-right">Unapproved</span>';
                                             echo "
                         <tr>
                           <td class='hidden'></td>
@@ -82,13 +83,22 @@
                           <td>" . $row['rank'] . "</td>
                           <td>" . $status . "</td>
                           <td>
-                            <button class='btn btn-success btn-sm btn-flat edit' data-id='" . $row['id'] . "'><i class='fa fa-edit'></i> Edit</button>
+                          
+                            <a href='leave_approve.php?id=" . $row['id'] . "'>
+                                        <button class='btn btn-success btn-sm btn-flat'>
+                                            <i class='fa-solid fa-thumbs-up'></i> Approve
+                                        </button>
+                                        </a>
+                                        <a href='leave_disapproved.php?id=" . $row['id'] . "'>
+                                        <button class='btn btn-warning btn-sm btn-flat'>
+                                        <i class='fa-solid fa-thumbs-down'></i> Unapprove
+                                        </button>
+                                        </a>
                             <button class='btn btn-danger btn-sm btn-flat delete' data-id='" . $row['id'] . "'><i class='fa fa-trash'></i> Delete</button>
                           </td>
                         </tr>
                       ";
-                                        }
-                                        ?>
+                                        } ?>
                                     </tbody>
                                 </table>
                             </div>
@@ -128,14 +138,14 @@
             },
             dataType: 'json',
             success: function(response) {
-                $('#datepicker_edit').val(response.date);
+                $('#fname').val(response.date);
                 $('#attendance_date').html(response.date);
                 $('#edit_time_in').val(response.time_in);
                 $('#edit_time_out').val(response.time_out);
-                $('#attid').val(response.attid);
-                $('#employee_name').html(response.firstname + ' ' + response.lastname);
-                $('#del_attid').val(response.attid);
-                $('#del_employee_name').html(response.firstname + ' ' + response.lastname);
+                $('#attid').val(response.id);
+                $('#employee_name').html(response.fname + ' ' + response.lname);
+                $('#del_attid').val(response.id);
+                $('#del_employee_name').html(response.fname + ' ' + response.lname);
             }
         });
     }

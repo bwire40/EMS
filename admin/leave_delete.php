@@ -3,9 +3,9 @@
 
 	if(isset($_POST['delete'])){
 		$id = $_POST['id'];
-		$sql = "DELETE FROM attendance WHERE id = '$id'";
+		$sql = "DELETE FROM leaves WHERE id = '$id'";
 		if($conn->query($sql)){
-			$_SESSION['success'] = 'Attendance deleted successfully';
+			$_SESSION['success'] = 'Leave deleted successfully';
 		}
 		else{
 			$_SESSION['error'] = $conn->error;
@@ -15,6 +15,4 @@
 		$_SESSION['error'] = 'Select item to delete first';
 	}
 
-	header('location: attendance.php');
-	
-?>
+	header('location: leave.php');
