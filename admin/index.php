@@ -6,15 +6,15 @@ if (isset($_SESSION['admin'])) {
 ?>
 <?php include 'includes/header.php'; ?>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-i {
-    font-size: 23px;
-}
+    i {
+        font-size: 23px;
+    }
 </style>
 
 <body class="p-5 my-5" style="overflow:hidden;">
@@ -33,8 +33,7 @@ i {
                                 <i class="fa-solid text-warning fa-user"></i>
                             </div>
                             <div class="col-10">
-                                <input type="text" class="form-control rounded p-4" id="username" name="username"
-                                    placeholder="Username" required autofocus>
+                                <input type="text" class="form-control rounded p-4" id="username" name="username" placeholder="Username" required autofocus>
                             </div>
                         </div>
 
@@ -46,8 +45,7 @@ i {
                                 <i class="fa-solid text-warning fa-lock"></i>
                             </div>
                             <div class="col-10">
-                                <input type="password" class="form-control rounded p-4" id="username" name="password"
-                                    placeholder="Password" required>
+                                <input type="password" class="form-control rounded p-4" id="username" name="password" placeholder="Password" required>
                             </div>
                         </div>
                         <!-- <span class="glyphicon glyphicon-user form-control-feedback"></span> -->
@@ -65,8 +63,7 @@ i {
                         </div>
                         <div class="row">
                             <div class="col-12">
-                                <button type="submit" name="login" class="btn btn-lg btn-warning opacity-75 rounded"
-                                    style="width: 100%;">Sign
+                                <button type="submit" name="login" class="btn btn-lg btn-warning opacity-75 rounded" style="width: 100%;">Sign
                                     In</button>
                             </div>
                         </div>
