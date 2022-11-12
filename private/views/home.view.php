@@ -33,7 +33,7 @@
                                             <div class="setting-list position-unset">
                                                 <ul class="list-unstyled setting-option">
                                                     <li>
-                                                        <div class="setting-white"><a href="<?= ROOT ?>/profile"><i
+                                                        <div class="setting-primary"><a href="<?= ROOT ?>/profile"><i
                                                                     class="fa-solid fa-gear"></i></a></i>
                                                         </div>
                                                     </li>
@@ -70,17 +70,19 @@
                                             <div class="setting-list">
                                                 <ul class="list-unstyled setting-option">
                                                     <li>
-                                                        <div class="setting-primary"><i class="icon-settings"> </i>
+                                                        <div class="setting-primary"><i
+                                                                class="icon-settings fa-solid fa-arrow-left"> </i>
                                                         </div>
                                                     </li>
                                                     <li><i class="view-html fa fa-code font-primary"></i></li>
-                                                    <li><i class="icofont icofont-maximize full-card font-primary"></i>
+                                                    <li><i class="fa-solid fa-expand full-card font-primary"></i>
                                                     </li>
-                                                    <li><i class="icofont icofont-minus minimize-card font-primary"></i>
+                                                    <li><i class="fa-solid fa-compress minimize-card font-primary"></i>
                                                     </li>
-                                                    <li><i class="icofont icofont-refresh reload-card font-primary"></i>
+                                                    <li><i
+                                                            class="fa-solid fa-arrows-rotate reload-card font-primary"></i>
                                                     </li>
-                                                    <li><i class="icofont icofont-error close-card font-primary"></i>
+                                                    <li><i class="fa-solid fa-xmark close-card font-primary"></i>
                                                     </li>
                                                 </ul>
                                             </div>

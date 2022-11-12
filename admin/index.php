@@ -21,46 +21,36 @@ if (isset($_SESSION['admin'])) {
     <div class="container py-4 mt-5">
         <div class="row">
             <!-- form container start -->
-            <div class=" col-lg-5 col-md-6" style=" margin:auto;">
+            <div class=" col-lg-5 col-md-6" style=" margin:auto;margin-top: 50px;width:100%;max-width: 400px;">
                 <!--logo -->
                 <img src="../images/logo.png" class="d-block p-4 mx-auto" alt="Logo" width="60%">
-                <p class="login-box-msg" style="color:#064420 ;">Verify you are admin</p>
-                <hr class="border border-warning">
+                <p class="login-box-msg fw-bold opacity-75" style="color:#064420 ;">Verify you are admin</p>
+                <hr class="border border-dark">
                 <form action="login.php" method="POST">
-                    <div class="mb-3">
+                    <div class="mb-3 m-2 p-2">
                         <div class="row">
                             <div class="col-2 d-flex justify-content-center align-items-center">
                                 <i class="fa-solid text-warning fa-user"></i>
                             </div>
                             <div class="col-10">
-                                <input type="text" class="form-control rounded p-4" id="username" name="username" placeholder="Username" required autofocus>
+                                <input type="text" class="form-control border border-3 rounded p-4" id="username" name="username" placeholder="---username---" required autofocus>
                             </div>
                         </div>
 
                         <!-- <span class="glyphicon glyphicon-user form-control-feedback"></span> -->
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-3 m-2 p-2">
                         <div class="row">
                             <div class="col-2 d-flex justify-content-center align-items-center ">
                                 <i class="fa-solid text-warning fa-lock"></i>
                             </div>
                             <div class="col-10">
-                                <input type="password" class="form-control rounded p-4" id="username" name="password" placeholder="Password" required>
+                                <input type="password" class="form-control border border-3 rounded p-4" id="username" name="password" placeholder="---password---" required>
                             </div>
                         </div>
                         <!-- <span class="glyphicon glyphicon-user form-control-feedback"></span> -->
                     </div>
-                    <div class="mb-3">
-                        <div class="row">
-                            <div class="col-2">
-
-                            </div>
-                            <div class="col-10 d-flex justify-content-end">
-                                <div class="form-group m-2">
-                                    <h5><a href="http://" class="text-primary text-right"> Forgot password?</a></h5>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="mb-3 m-2 p-2">
                         <div class="row">
                             <div class="col-12">
                                 <button type="submit" name="login" class="btn btn-lg btn-warning opacity-75 rounded" style="width: 100%;">Sign
@@ -86,7 +76,7 @@ if (isset($_SESSION['admin'])) {
 
             <!-- form container end -->
             <div class="col-lg-7 col-md-6 d-flex justify-content-center align-items-center">
-                <img src="../images/back.jpg" class="rounded-5 opacity-25 shadow" alt="BackImg" width="100%" />
+                <img src="../images/back.jpg" class="rounded-5 opacity-50 shadow" alt="BackImg" width="100%" />
             </div>
         </div>
     </div>
